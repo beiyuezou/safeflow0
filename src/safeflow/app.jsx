@@ -342,7 +342,7 @@ export default function App() {
       {!cmp && <div className="brand">
         <div className="dot" />
         <div>
-          <div className="t1">{t('地铁站 · 3D 空间风险模拟器')}</div>
+          <div className="t1"><b>SafeFlow</b><span>{t('地铁站 · 3D 空间风险模拟器')}</span></div>
           <div className="t2">{t('全部为模拟人群 · 不含任何真实个人信息')}</div>
         </div>
       </div>}
