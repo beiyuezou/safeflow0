@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import SafeFlowApp from "../safeflow/app.jsx";
 import "../safeflow/style.css";
+import "../safeflow/standalone.css";
 
 const description =
   "A 3D metro station risk sandbox: ten simulated scenes showing crowd density, weak points in spatial defence and before/after retrofit comparisons. Available in English and Chinese.";

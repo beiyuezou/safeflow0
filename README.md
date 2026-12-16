@@ -136,6 +136,20 @@ bun run test --maxWorkers=2
 bun run build
 ```
 
+### Embed in another app / 嵌入其他应用
+
+SafeFlow can also run as a module inside another React app: `SafeFlowTwin` fills the panel it is given, takes its scene and settings from the host, and reports the live assessment back; `stationReport()` returns the same assessment without rendering anything. The `/embed` page shows it inside a mock host page, and [docs/ATLAS_INTEGRATION.md](docs/ATLAS_INTEGRATION.md) is the step-by-step guide.
+
+SafeFlow 也可以作为模块嵌入其他 React 应用：`SafeFlowTwin` 铺满宿主给它的面板，由宿主指定场景与参数，并把实时评估结果回传；`stationReport()` 不渲染画面也能给出同样的评估。`/embed` 页面演示了它放在示意宿主页面里的样子，接入步骤见 [docs/ATLAS_INTEGRATION.md](docs/ATLAS_INTEGRATION.md)。
+
+```tsx
+import { SafeFlowTwin } from "./safeflow";
+
+<div style={{ height: 640 }}>
+  <SafeFlowTwin scene="retrofit" lang="en" onReport={(r) => console.log(r.grade, r.score)} />
+</div>
+```
+
 ### Project map / 项目结构
 
 | Path | Responsibility / 职责 |
@@ -147,6 +161,9 @@ bun run build
 | `src/safeflow/defense.js` | Shared spatial defense calculations / 共用空间防卫计算 |
 | `src/safeflow/standard.js` | Checklist, evidence labels, and grading / 检查项、依据与评级 |
 | `src/safeflow/proposal.js` | Retrofit comparisons and timing assumptions / 改造比较与时间假设 |
+| `src/safeflow/index.js`, `SafeFlowTwin.jsx` | Module entry and embeddable twin / 模块入口与可嵌入组件 |
+| `src/safeflow/report.js`, `headless.js` | Assessment reports for a host app, without rendering / 面向宿主的评估结果（不渲染画面） |
+| `src/routes/embed.tsx` | Mock host page showing the embedded twin / 嵌入预览页 |
 | `src/safeflow/i18n.js`, `i18n-en.js` | Chinese/English presentation translation / 中英文展示翻译 |
 | `src/test/` | Simulation, defense, grading, proposal, routing, and translation tests / 模拟、防卫、评级、建议书、页面与翻译测试 |
 

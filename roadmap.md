@@ -21,3 +21,11 @@
 
 - [x] English/Chinese switch in the top view bar, opening in English and remembering the choice; all ten scenes, the checklist and the retrofit proposal are translated.
 - [ ] Have a transit-safety English speaker review the terminology (e.g. "push-fall exposure", "attack window", "stand-back line") — waits on the user.
+
+# Embedding in ATLAS
+
+- [x] SafeFlow as an embeddable module: `SafeFlowTwin` (host-set scene, flow, settings, language, view; live report and scene callbacks), a calculation-only `stationReport()`, styles scoped to the module, an `/embed` preview page and `docs/ATLAS_INTEGRATION.md`.
+- [x] Verified in a throwaway React 18 + R3F 8 + three 0.167 host (ATLAS's declared versions) across all ten scenes.
+- [ ] Try it inside the real ATLAS app (next to Cesium and its Tailwind build) — waits on the teammate copying `src/safeflow` into ATLAS.
+- [ ] Decide with the teammate how ATLAS map markers map to SafeFlow scenes; SafeFlow has no real-station data, so any link is illustrative.
+

@@ -1,0 +1,3 @@
+/* 仅整页显示时使用：让 SafeFlow 铺满浏览器窗口。嵌入其他应用时不要引入本文件；
+   即使被一起打包，也只在页面上有非嵌入的 SafeFlow 时才生效。 */
+html:has(.safeflow:not(.embedded)),html:has(.safeflow:not(.embedded)) body{margin:0;height:100%;background:#06090e;overflow:hidden}

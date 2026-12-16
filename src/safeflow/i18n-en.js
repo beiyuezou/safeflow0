@@ -380,4 +380,13 @@ export const EN = {
   '端部楼梯口分流：第二处楼梯、限流栏、导向标识': 'Diverting flow at the end stairway: a second stairway, flow-control rails and wayfinding signs',
   '无屏蔽门 · 无后移线 · 应急点仅两端': 'No screen doors · no stand-back line · emergency points at ends only',
   '自定义对策组合': 'Custom mix of measures',
+  '嵌入预览': 'Embedding preview',
+  '这是一个示意的宿主页面：右侧面板里是作为模块嵌入的 SafeFlow，这一栏是宿主页面自己的内容。': 'A mock host page: the panel on the right is SafeFlow embedded as a module; this column belongs to the host page.',
+  '宿主指定场景': 'Scene chosen by the host',
+  '宿主指定语言': 'Language chosen by the host',
+  '宿主收到的评估结果': 'Assessment received by the host',
+  '评级': 'Grade', '得分': 'Score',
+  '关键项落到最差档，总评封顶为 D': 'A critical item is in the worst band, so the overall grade is capped at D',
+  '等待评估结果…': 'Waiting for the assessment…',
+  '模拟比较值，不是实测客流，也不含真实个人信息。': 'Simulated comparison values — not measured passenger flows, and no real personal information.',
 };

@@ -8,6 +8,7 @@ import { Checklist, GRADE_COLOR } from './Checklist.jsx';
 import { Proposal } from './ProposalPanel.jsx';
 import { PLANS } from './proposal.js';
 import { LANGS, TITLES, setLang, t, tc, useLang } from './i18n.js';
+import { defaultParams as defaultsOf, liveReport } from './report.js';
 
 const GROUPS = [
   { g: '站台', ids: ['wait', 'board', 'island', 'retrofit'] },
@@ -36,7 +37,11 @@ const THUMB = {
 
 const MODES = [['orbit', '环绕'], ['top', '俯视'], ['close', '特写'], ['first', '第一人称']];
 
-const defaultsOf = (def) => Object.fromEntries(def.params.map((p) => [p.k, p.def !== undefined ? p.def : p.t === 'toggle' ? false : p.opts ? p.opts[0][0] : 0]));
+const isScene = (id) => SCENES.some((s) => s.id === id);
+const FLOWS = ['off', 'peak'];
+
+/* 宿主传入的参数只取该场景认识的键，其余忽略 */
+const known = (def, over) => (over ? Object.fromEntries(def.params.filter((p) => p.k in over).map((p) => [p.k, over[p.k]])) : {});
 
 function readHash() {
   const h = (location.hash || '').replace('#', '');
@@ -68,11 +73,21 @@ function useEased(v, ms = 150) {
 const TBLEN = 120;
 const TRAIN = { wait: 1, board: 1, island: 1, retrofit: 1 };
 
-export default function App() {
-  const [sceneId, setSceneId] = useState(readHash);
-  const [flow, setFlow] = useState('peak');
-  const [params, setParams] = useState(() => defaultsOf(SCENES.find((s) => s.id === readHash())));
-  const [mode, setMode] = useState('orbit');
+/* 整页显示时不传任何属性；嵌入其他应用时由 SafeFlowTwin 传入 embedded 与下列属性：
+   scene / flow / params / lang / view 由宿主指定（之后用户仍可在界面里改），
+   onReport 在评估结果变化时回传，onSceneChange 在场景切换时回传。
+   embedded 时不读写地址栏 #、不改页面标题与语言标记。 */
+export default function App({
+  embedded = false, scene, flow: flowProp, params: paramsProp, lang: langProp, view,
+  showBrand = !embedded, showScenes = true, onReport, onSceneChange, className, style,
+} = {}) {
+  const [sceneId, setSceneId] = useState(() => (isScene(scene) ? scene : embedded ? 'wait' : readHash()));
+  const [flow, setFlow] = useState(FLOWS.includes(flowProp) ? flowProp : 'peak');
+  const [stored, setStored] = useState(() => { const d = SCENES.find((s) => s.id === sceneId); return { id: sceneId, p: { ...defaultsOf(d), ...known(d, paramsProp) } }; });
+  const [mode, setMode] = useState(MODES.some((m) => m[0] === view) ? view : 'orbit');
+  const over = useRef(paramsProp); over.current = paramsProp;
+  const cb = useRef({}); cb.current = { onReport, onSceneChange };
+  const sent = useRef('');
   const [ver, setVer] = useState(0);
   const [drawer, setDrawer] = useState(false);
   const [dock, setDock] = useState(true);
@@ -95,18 +110,34 @@ export default function App() {
   const refs = useMemo(() => ({ svg: svgRef, dot: dotRef, anchor: anchorRef }), []);
   const def = SCENES.find((s) => s.id === sceneId);
 
+  /* 参数总是和场景配套：刚切到新场景的那一帧直接用新场景的默认值，
+     不会把上一个场景的参数交给新场景的画面（否则会出现缺参数的无效几何体） */
+  const fresh = useMemo(() => ({ ...defaultsOf(def), ...known(def, over.current) }), [sceneId]);
+  const params = stored.id === sceneId ? stored.p : fresh;
+  const setParams = useCallback((next) => setStored((s) => {
+    const cur = s.id === sceneId ? s.p : fresh;
+    const p = typeof next === 'function' ? next(cur) : next;
+    return p === cur && s.id === sceneId ? s : { id: sceneId, p };
+  }), [sceneId, fresh]);
+  const simFor = useRef(null);
+
   const build = useCallback((id, fl, p, isBase) => {
     const d = SCENES.find((s) => s.id === id);
     const pp = isBase ? { ...defaultsOf(d), ...d.worst } : p;
     return d.build(fl, pp);
   }, []);
 
+  // 同理，沙盘也在切换场景的当帧就换成新场景的，画面不会读到上一个场景的沙盘
+  if (simFor.current !== sceneId) {
+    simFor.current = sceneId;
+    simRef.current = build(sceneId, flow, fresh, false);
+    baseRef.current = build(sceneId, flow, fresh, true);
+  }
+
   useEffect(() => {
-    const d = SCENES.find((s) => s.id === sceneId);
-    const p = defaultsOf(d);
-    setParams(p);
-    simRef.current = build(sceneId, flow, p, false);
-    location.hash = sceneId;
+    setParams(fresh);
+    if (!embedded) location.hash = sceneId;
+    if (cb.current.onSceneChange) cb.current.onSceneChange(sceneId);
     setDrawer(false);
     setPick(null);
     setProposal(false);
@@ -125,11 +156,23 @@ export default function App() {
     camRef.current = { theta: c.theta ?? 0.4, phi: cmp ? Math.max(0.3, (c.phi ?? 0.72) * 0.92) : (c.phi ?? 0.72), r: (c.r ?? 40) * (cmp ? (c.cr ?? 0.82) : 1) };
   }, [sceneId, cmp]);
 
+  // 宿主改属性 → 跟着切换；用户之后在界面里的操作不受限制
+  useEffect(() => { if (isScene(scene)) setSceneId(scene); }, [scene]);
+  useEffect(() => { if (FLOWS.includes(flowProp)) setFlow(flowProp); }, [flowProp]);
+  useEffect(() => { if (MODES.some((m) => m[0] === view)) setMode(view); }, [view]);
+  useEffect(() => { if (langProp) setLang(langProp); }, [langProp]);
+  const overKey = paramsProp ? JSON.stringify(paramsProp) : '';
   useEffect(() => {
+    if (!overKey) return;
+    setParams((p) => { const add = known(SCENES.find((s) => s.id === sceneId), over.current); return Object.keys(add).some((k) => p[k] !== add[k]) ? { ...p, ...add } : p; });
+  }, [overKey]);
+
+  useEffect(() => {
+    if (embedded) return undefined;
     const on = () => { const h = readHash(); if (h !== sceneId) setSceneId(h); };
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
-  }, [sceneId]);
+  }, [sceneId, embedded]);
 
   useEffect(() => {
     if (!simRef.current) return;
@@ -149,9 +192,10 @@ export default function App() {
 
   // 语言切换后同步页面语言标记与标签页标题
   useEffect(() => {
+    if (embedded) return;
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
     document.title = TITLES[lang];
-  }, [lang]);
+  }, [lang, embedded]);
 
   useEffect(() => {
     let raf, last = performance.now(), ui = 0;
@@ -228,6 +272,16 @@ export default function App() {
 
   const audit = useMemo(() => assess(sceneId, stats), [stats, ver, sceneId]);
   const baseAudit = useMemo(() => (baseStats ? assess(sceneId, baseStats) : null), [baseStats, ver, sceneId]);
+
+  // 评估结果有变化时回传给宿主（界面约每 0.3 秒刷新一次，所以回传不会更密）
+  useEffect(() => {
+    if (!cb.current.onReport || !stats) return;
+    const rep = liveReport(def, flow, params, stats);
+    const key = JSON.stringify(rep);
+    if (key === sent.current) return;
+    sent.current = key;
+    cb.current.onReport(rep);
+  }, [ver]);
 
   const risk = stats ? stats.top : { x: 0, z: 0, count: 0, risk: 0 };
   const lvlOf = (v) => (v > 55 ? ['关注', '#ef4444'] : v > 30 ? ['较高', '#f59e0b'] : ['低', '#22c55e']);
@@ -310,7 +364,7 @@ export default function App() {
   };
 
   return (
-    <div className="root">
+    <div className={'safeflow' + (embedded ? ' embedded' : '') + (showBrand ? '' : ' noBrand') + (className ? ' ' + className : '')} style={style} lang={lang === 'zh' ? 'zh-CN' : 'en'}>
       <div className={'stage' + (cmp ? ' split' : '')}>
         {cmp ? (
           <>
@@ -339,7 +393,7 @@ export default function App() {
       </div>
 
       {/* 左上品牌（分屏时收起，让两屏对齐） */}
-      {!cmp && <div className="brand">
+      {!cmp && showBrand && <div className="brand">
         <div className="dot" />
         <div>
           <div className="t1"><b>SafeFlow</b><span>{t('地铁站 · 3D 空间风险模拟器')}</span></div>
@@ -362,7 +416,7 @@ export default function App() {
       </div>
 
       {/* 左侧图标条 */}
-      <div className="rail">
+      {showScenes && <div className="rail">
         <button className={'railBtn sceneBtn' + (drawer ? ' on' : '')} onClick={() => setDrawer((v) => !v)} title={t('全部场景')}>
           <i className="ic" />{t('场景')}
         </button>
@@ -377,10 +431,10 @@ export default function App() {
             <i className="ic" />{tc('rail', ICON[s.id])}
           </button>
         ))}
-      </div>
+      </div>}
 
       {/* 场景抽屉 */}
-      <div className={'drawer' + (drawer ? ' open' : '')}>
+      {showScenes && <div className={'drawer' + (drawer ? ' open' : '')}>
         <div className="dHead">
           <span>{t('场景')}</span>
           <em>{t('{n} 个', { n: SCENES.length })}</em>
@@ -402,7 +456,7 @@ export default function App() {
           </div>
         ))}
         <div className="dNote">{t('{n} 个场景 · 全部为模拟数据', { n: SCENES.length })}</div>
-      </div>
+      </div>}
 
       {/* 右上风险卡 */}
       {!cmp && <div className="hud">
