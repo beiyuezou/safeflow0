@@ -1,5 +1,6 @@
-# SafeFlow spatial-defense scene
+# SafeFlow safety checklist
 
-- [x] Add the old-platform retrofit simulation and dedicated 3D view.
-- [x] Register retrofit controls, risk metrics, split comparison and camera settings.
-- [x] Verify retrofit rules and browser interactions, including original versus retrofit states.
+- [x] Define the five-dimension checklist, grade bands and scoring with each item's basis type.
+- [x] Show the checklist, grade and baseline comparison in every scene.
+- [x] Verify grading rules by test and the panel in the browser at wide and narrow widths.
+- [ ] Calibrate the assumed bands and weights — waits on real station data or expert review from the user.

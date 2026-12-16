@@ -3,6 +3,8 @@ import { Canvas } from '@react-three/fiber';
 import { GroundView, CAMCFG } from './views/index.jsx';
 import { SCENES } from './scenes/index.js';
 import { riskScore } from './engine.js';
+import { assess } from './standard.js';
+import { Checklist, GRADE_COLOR } from './Checklist.jsx';
 
 const GROUPS = [
   { g: '站台', ids: ['wait', 'board', 'island', 'retrofit'] },
@@ -77,6 +79,7 @@ export default function App() {
   const [curve, setCurve] = useState([]);
   const [scrub, setScrub] = useState(null);
   const [paused, setPaused] = useState(false);
+  const [check, setCheck] = useState(false);
   const simRef = useRef(null);
   const baseRef = useRef(null);
   const pausedRef = useRef(false);
@@ -156,7 +159,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const esc = (e) => { if (e.key === 'Escape') { setCmp(false); setDrawer(false); setPick(null); } };
+    const esc = (e) => { if (e.key === 'Escape') { setCheck(false); setCmp(false); setDrawer(false); setPick(null); } };
     window.addEventListener('keydown', esc);
     return () => window.removeEventListener('keydown', esc);
   }, []);
@@ -210,6 +213,9 @@ export default function App() {
       return { ...c, cur, base: bs, diff, better };
     });
   }, [stats, baseStats, ver, sceneId]);
+
+  const audit = useMemo(() => assess(sceneId, stats), [stats, ver, sceneId]);
+  const baseAudit = useMemo(() => (baseStats ? assess(sceneId, baseStats) : null), [baseStats, ver, sceneId]);
 
   const risk = stats ? stats.top : { x: 0, z: 0, count: 0, risk: 0 };
   const lvlOf = (v) => (v > 55 ? ['关注', '#ef4444'] : v > 30 ? ['较高', '#f59e0b'] : ['低', '#22c55e']);
@@ -405,6 +411,11 @@ export default function App() {
           <span>左右分屏对比</span>
           <em>{cmpRows.filter((r) => r.better).length}/{cmpRows.length} 项改善</em>
         </button>
+        <button className="hCheck" onClick={() => setCheck(true)}>
+          <b style={{ background: GRADE_COLOR[audit.grade] }}>{audit.grade}</b>
+          <span>空间安全检查表 · {audit.score} 分</span>
+          <em>{audit.items.length} 项</em>
+        </button>
         <div className="hPick">点有人的格子，看它为什么危险</div>
         {sim && sim.defense && <div className="hLegend">
           <span><i style={{ background: '#8b5cf6' }} />监控盲区</span>
@@ -447,10 +458,12 @@ export default function App() {
           <div className="paneTag atL">
             <span className="ptK">最不利配置 · 基线</span>
             <b style={{ color: lvlOf(bRisk)[1] }}>{Math.round(shownBase)}<small>/100</small></b>
+            {baseAudit && <em className="ptG">检查评级<i style={{ color: GRADE_COLOR[baseAudit.grade] }}>{baseAudit.grade}</i></em>}
           </div>
           <div className="paneTag atR">
             <span className="ptK">当前配置</span>
             <b style={{ color: lvl[1] }}>{Math.round(shownRisk)}<small>/100</small></b>
+            <em className="ptG">检查评级<i style={{ color: GRADE_COLOR[audit.grade] }}>{audit.grade}</i></em>
           </div>
           <div className="cmpWrap">
             <div className="cmpBar">
@@ -556,6 +569,7 @@ export default function App() {
         </div>
       </div>
 
+      {check && <Checklist scene={def} now={audit} base={baseAudit} onClose={() => setCheck(false)} />}
     </div>
   );
 }

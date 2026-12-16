@@ -35,3 +35,4 @@ use the editor.
 - Consume `TunnelSim.smoke()` as the flat `{ x0, x1, thick }` object used by simulation measurements; the view must not assume a nested smoke property.
 - Keep defensible-space measures (emergency point reach, column blind spots, push-fall exposure) as pure functions in `src/safeflow/defense.js`; scenes expose them through `sim.defense` and `views/Defense.jsx` draws them, so every platform scene scores them the same way.
 - In split comparison, render the left view with the scene's `worst` parameters as well as the baseline simulation, so visible barriers, markings and fixtures match the baseline metrics.
+- Keep the safety checklist (dimensions, per-scene items, grade bands, scoring) as pure data and functions in `src/safeflow/standard.js`, with every item tagged 规范/文献/假设, so the rating basis stays auditable and separate from the UI in `Checklist.jsx`.
