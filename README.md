@@ -3,7 +3,8 @@
 ### 3D Spatial Intelligence for Safer Metro Spaces
 ### 用空间智能，提前发现地铁空间风险
 
-**See the risk. Compare the intervention. Design for prevention.**  
+**See the risk. Compare the intervention. Design for prevention.**
+
 **看见风险 · 比较对策 · 为预防而设计**
 
 [**Explore the live demo / 体验在线演示 →**](https://safeflow0.lovable.app)
@@ -110,12 +111,14 @@ SafeFlow 通过交互式三维模拟探索这个问题。项目受到地铁随�
 
 React 19 · TanStack Start / Router · Three.js · React Three Fiber · Vite · Tailwind CSS v4 · Vitest
 
-The simulator renders in the browser and needs a WebGL-capable browser. Its simulation features need no database, external AI service, or API keys.  
+The simulator renders in the browser and needs a WebGL-capable browser. Its simulation features need no database, external AI service, or API keys.
+
 模拟器在浏览器中运行，需要支持 WebGL；模拟功能无需数据库、外部 AI 服务或接口密钥。
 
 ### Run locally / 本地运行
 
-Install [Bun](https://bun.sh), open a local copy of this repository, and run:  
+Install [Bun](https://bun.sh), open a local copy of this repository, and run:
+
 安装 [Bun](https://bun.sh)，进入本仓库的本地副本后运行：
 
 ```sh
