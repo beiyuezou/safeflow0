@@ -1,6 +1,38 @@
 /* 英文词典：键是界面与纯函数模块里的中文原文，带 {占位} 的键也用作句子模板。
    “位置|原文”形式的键只在该位置生效。新增任何界面文字时在这里补一条。 */
 export const EN = {
+  /* Independent macro demonstration */
+  '宏观调度下钻': 'Macro drill-down',
+  '独立模拟演示': 'Independent simulation demo',
+  '返回总览并对比': 'Return & compare',
+  '从空间弱点，到预防方案。': 'From spatial weak points to preventive design.',
+  '关闭总览': 'Close overview',
+  '备选演示 · 非 ATLAS 合并版本。站点为虚构，数值为模拟；不连接真实预警或调度。': 'Fallback demo · not an ATLAS merge. Fictional stations, simulated values; no real alerts or dispatch connection.',
+  '轨网空间诊断': 'Network spatial review',
+  '示意轨网 · 非地理地图': 'Schematic network · not a geographic map',
+  '放大轨网': 'Zoom in network',
+  '缩小轨网': 'Zoom out network',
+  '重置轨网': 'Reset network',
+  '示例站 A': 'Demo station A',
+  '示例站 B': 'Demo station B',
+  '示例站 C': 'Demo station C',
+  '无防护边缘': 'Unprotected platform edge',
+  '立柱视线盲区': 'Column sightline blind spots',
+  '求助点可达性': 'Help-point accessibility',
+  '模拟评级': 'Simulated grade',
+  '选择站点 · 拖动平移 · 滚轮或双指缩放': 'Select a station · drag to pan · wheel or pinch to zoom',
+  '选中站点': 'Selected station',
+  '原状模拟': 'Baseline simulation',
+  '返回配置': 'Returned configuration',
+  '等待场景评估': 'Awaiting scene review',
+  '同一客流 · 周期最不利值 · 非真实车站评级': 'Same flow · worst-of-cycle sampling · not real station ratings',
+  '下钻三维站台': 'Open 3D platform',
+  '在三维场景中调整防护设施，再返回这里查看同口径对比。': 'Adjust protective facilities in the 3D scene, then return here for a like-for-like comparison.',
+  '若切到其他场景，不会把结果归给这个站点。对比仅在本次页面中保留。': 'Results from other scenes are not assigned to this station. Comparisons last only for this page session.',
+  '定位弱点': 'Locate weak points',
+  '比较干预': 'Compare interventions',
+  '复核模拟结果': 'Review simulated outcomes',
+
   /* ---------- 顶栏、品牌、图标条 ---------- */
   '地铁站 · 3D 空间风险模拟器': 'Metro · 3D Spatial Risk Simulator',
   '全部为模拟人群 · 不含任何真实个人信息': 'Simulated crowds only · no real personal data',

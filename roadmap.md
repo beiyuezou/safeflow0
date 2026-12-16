@@ -29,3 +29,9 @@
 - [ ] Try it inside the real ATLAS app (next to Cesium and its Tailwind build) — waits on the teammate copying `src/safeflow` into ATLAS.
 - [ ] Decide with the teammate how ATLAS map markers map to SafeFlow scenes; SafeFlow has no real-station data, so any link is illustrative.
 
+
+# Independent macro drill-down demo
+
+- [x] Add a bilingual entry and schematic station overview, clearly marked fictional/simulated and independent of ATLAS.
+- [x] Drill into existing station scenes and bring a simulated comparison back to the overview.
+- [x] Verify zoom, scene selection, comparison and both languages at desktop and narrow widths (1280 and 638 px); 59 tests passed.

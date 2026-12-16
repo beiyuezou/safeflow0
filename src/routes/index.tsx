@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import SafeFlowApp from "../safeflow/app.jsx";
+import MacroShell from "../macro/MacroShell";
 import "../safeflow/style.css";
 import "../safeflow/standalone.css";
 
@@ -22,5 +22,5 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  return <SafeFlowApp />;
+  return <MacroShell />;
 }
