@@ -81,16 +81,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "SafeFlow · 地铁站 3D 空间风险模拟器" },
+      { title: "SafeFlow · 3D Metro Spatial Risk Simulator" },
       {
         name: "description",
-        content: "地铁站三维空间风险沙盘：模拟客流密度、风险位置与配置改进效果。",
+        content: "A 3D metro station risk sandbox: simulated crowd density, risk locations and the effect of design changes.",
       },
       { name: "author", content: "SafeFlow" },
-      { property: "og:title", content: "SafeFlow · 地铁站 3D 空间风险模拟器" },
+      { property: "og:title", content: "SafeFlow · 3D Metro Spatial Risk Simulator" },
       {
         property: "og:description",
-        content: "地铁站三维空间风险沙盘：模拟客流密度、风险位置与配置改进效果。",
+        content: "A 3D metro station risk sandbox: simulated crowd density, risk locations and the effect of design changes.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -112,7 +112,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="zh-CN">
+    <html lang="en">
       <head>
         <HeadContent />
       </head>

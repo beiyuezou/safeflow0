@@ -3,15 +3,15 @@ import SafeFlowApp from "../safeflow/app.jsx";
 import "../safeflow/style.css";
 
 const description =
-  "地铁站三维空间风险沙盘：模拟十个场景的客流密度、空间防卫弱点与改造前后对比。";
+  "A 3D metro station risk sandbox: ten simulated scenes showing crowd density, weak points in spatial defence and before/after retrofit comparisons. Available in English and Chinese.";
 
 export const Route = createFileRoute("/")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "SafeFlow · 地铁站 3D 空间风险模拟器" },
+      { title: "SafeFlow · 3D Metro Spatial Risk Simulator" },
       { name: "description", content: description },
-      { property: "og:title", content: "SafeFlow · 地铁站 3D 空间风险模拟器" },
+      { property: "og:title", content: "SafeFlow · 3D Metro Spatial Risk Simulator" },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

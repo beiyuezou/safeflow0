@@ -16,3 +16,8 @@
 
 - [x] Rope-type lifting gate as a retrofit option (lowered while waiting, lifts once the train has stopped), flashing beacons with call panel and AED box on emergency posts, convex column mirrors with brackets.
 - [ ] Model rope-gate gaps and impact strength, and the alarm/train-stop linkage behind the beacons — both are visual or assumed today; waits on engineering input from the user.
+
+# Languages
+
+- [x] English/Chinese switch in the top view bar, opening in English and remembering the choice; all ten scenes, the checklist and the retrofit proposal are translated.
+- [ ] Have a transit-safety English speaker review the terminology (e.g. "push-fall exposure", "attack window", "stand-back line") — waits on the user.

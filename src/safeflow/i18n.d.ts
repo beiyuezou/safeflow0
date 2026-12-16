@@ -1,0 +1,11 @@
+export type Lang = "zh" | "en";
+export const LANGS: [Lang, string, string][];
+export const TITLES: Record<Lang, string>;
+export const missing: Set<string>;
+export function getLang(): Lang;
+export function setLang(next: Lang): void;
+export function useLang(): Lang;
+export function translate<T>(text: T, vars?: Record<string, unknown>, to?: Lang): T;
+export function t<T>(text: T, vars?: Record<string, unknown>): T;
+export function tc(ctx: string, text: string): string;
+export function joinList(items: string[]): string;

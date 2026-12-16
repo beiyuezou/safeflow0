@@ -7,6 +7,7 @@ import { assess } from './standard.js';
 import { Checklist, GRADE_COLOR } from './Checklist.jsx';
 import { Proposal } from './ProposalPanel.jsx';
 import { PLANS } from './proposal.js';
+import { LANGS, TITLES, setLang, t, tc, useLang } from './i18n.js';
 
 const GROUPS = [
   { g: '站台', ids: ['wait', 'board', 'island', 'retrofit'] },
@@ -83,6 +84,7 @@ export default function App() {
   const [paused, setPaused] = useState(false);
   const [check, setCheck] = useState(false);
   const [proposal, setProposal] = useState(false);
+  const lang = useLang();
   const simRef = useRef(null);
   const baseRef = useRef(null);
   const pausedRef = useRef(false);
@@ -144,6 +146,12 @@ export default function App() {
   }, [params, flow, sceneId]);
 
   useEffect(() => { pausedRef.current = paused; }, [paused]);
+
+  // 语言切换后同步页面语言标记与标签页标题
+  useEffect(() => {
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.title = TITLES[lang];
+  }, [lang]);
 
   useEffect(() => {
     let raf, last = performance.now(), ui = 0;
@@ -334,24 +342,29 @@ export default function App() {
       {!cmp && <div className="brand">
         <div className="dot" />
         <div>
-          <div className="t1">地铁站 · 3D 空间风险模拟器</div>
-          <div className="t2">全部为模拟人群 · 不含任何真实个人信息</div>
+          <div className="t1">{t('地铁站 · 3D 空间风险模拟器')}</div>
+          <div className="t2">{t('全部为模拟人群 · 不含任何真实个人信息')}</div>
         </div>
       </div>}
 
       {/* 顶部视角切换 */}
       <div className={'modes' + (cmp ? ' inCmp' : '')}>
         {MODES.map(([k, n]) => (
-          <button key={k} className={mode === k ? 'on' : ''} onClick={() => setMode(k)}>{n}</button>
+          <button key={k} className={mode === k ? 'on' : ''} onClick={() => setMode(k)}>{t(n)}</button>
         ))}
-        <button className={cmp ? 'on' : ''} onClick={() => setCmp((v) => !v)}>分屏对比</button>
-        <span className="hint">拖拽旋转 · 滚轮缩放{mode === 'first' ? ' · WASD 走动' : ''}</span>
+        <button className={cmp ? 'on' : ''} onClick={() => setCmp((v) => !v)}>{t('分屏对比')}</button>
+        <span className="hint">{t('拖拽旋转 · 滚轮缩放')}{mode === 'first' ? t(' · WASD 走动') : ''}</span>
+        <div className="lang" role="group" aria-label="切换语言 / Switch language">
+          {LANGS.map(([k, n, full]) => (
+            <button key={k} className={lang === k ? 'on' : ''} aria-pressed={lang === k} title={full} lang={k === 'zh' ? 'zh-CN' : 'en'} onClick={() => setLang(k)}>{n}</button>
+          ))}
+        </div>
       </div>
 
       {/* 左侧图标条 */}
       <div className="rail">
-        <button className={'railBtn sceneBtn' + (drawer ? ' on' : '')} onClick={() => setDrawer((v) => !v)} title="全部场景">
-          <i className="ic" />场景
+        <button className={'railBtn sceneBtn' + (drawer ? ' on' : '')} onClick={() => setDrawer((v) => !v)} title={t('全部场景')}>
+          <i className="ic" />{t('场景')}
         </button>
         <div className="railSep" />
         {SCENES.map((s) => (
@@ -359,9 +372,9 @@ export default function App() {
             key={s.id}
             className={'railBtn' + (sceneId === s.id ? ' on' : '')}
             onClick={() => setSceneId(s.id)}
-            title={s.name}
+            title={t(s.name)}
           >
-            <i className="ic" />{ICON[s.id]}
+            <i className="ic" />{tc('rail', ICON[s.id])}
           </button>
         ))}
       </div>
@@ -369,66 +382,66 @@ export default function App() {
       {/* 场景抽屉 */}
       <div className={'drawer' + (drawer ? ' open' : '')}>
         <div className="dHead">
-          <span>场景</span>
-          <em>{SCENES.length} 个</em>
+          <span>{t('场景')}</span>
+          <em>{t('{n} 个', { n: SCENES.length })}</em>
         </div>
         {GROUPS.map((grp) => (
           <div key={grp.g} className="dGroup">
-            <div className="dLabel">{grp.g}</div>
+            <div className="dLabel">{tc('group', grp.g)}</div>
             <div className="dGrid">
               {grp.ids.map((id) => {
                 const s = SCENES.find((q) => q.id === id);
                 return (
-                  <button key={id} title={s.sub} className={'dRow' + (sceneId === id ? ' on' : '')} onClick={() => setSceneId(id)}>
+                  <button key={id} title={t(s.sub)} className={'dRow' + (sceneId === id ? ' on' : '')} onClick={() => setSceneId(id)}>
                     <svg className="thumb" viewBox="0 0 44 34" aria-hidden="true">{THUMB[id]}</svg>
-                    <b>{s.name}</b>
+                    <b>{t(s.name)}</b>
                   </button>
                 );
               })}
             </div>
           </div>
         ))}
-        <div className="dNote">{SCENES.length} 个场景 · 全部为模拟数据</div>
+        <div className="dNote">{t('{n} 个场景 · 全部为模拟数据', { n: SCENES.length })}</div>
       </div>
 
       {/* 右上风险卡 */}
       {!cmp && <div className="hud">
         <div className="hHead">
-          <span className="hTitle">最高风险格</span>
-          <em style={{ color: lvl[1], background: lvl[1] + '22' }}>{lvl[0]}</em>
+          <span className="hTitle">{t('最高风险格')}</span>
+          <em style={{ color: lvl[1], background: lvl[1] + '22' }}>{t(lvl[0])}</em>
         </div>
         <div className="hScore">
           <b style={{ color: lvl[1] }}>{Math.round(shownRisk)}</b><small>/ 100</small>
           <span className="hBar"><i style={{ width: Math.min(100, shownRisk) + '%', background: lvl[1] }} /></span>
         </div>
-        <div className="hWhere"><span className="hDot" />{def.name} <b>x {risk.x.toFixed(1)} · z {risk.z.toFixed(1)}</b></div>
+        <div className="hWhere"><span className="hDot" />{t(def.name)} <b>x {risk.x.toFixed(1)} · z {risk.z.toFixed(1)}</b></div>
         <div className="hKpi">
-          <div><b>{Math.round(shownCount)}</b><span>该格人数</span></div>
-          <div><b>{Number.isFinite(stats && stats.peak) ? stats.peak.toFixed(1) : '—'}</b><span>全站峰值 人/㎡</span></div>
+          <div><b>{Math.round(shownCount)}</b><span>{t('该格人数')}</span></div>
+          <div><b>{Number.isFinite(stats && stats.peak) ? stats.peak.toFixed(1) : '—'}</b><span>{t('全站峰值 人/㎡')}</span></div>
         </div>
         <div className="hChips">
           {(stats ? stats.nums : []).slice(1, 5).map((n, i) => (
-            <span key={i} className={'kchip' + (n.warn ? ' warn' : '')}>{n.label} {n.value}{n.unit || ''}</span>
+            <span key={i} className={'kchip' + (n.warn ? ' warn' : '')}>{t(n.label)} {t(n.value)}{t(n.unit || '')}</span>
           ))}
         </div>
         <button className="hBtn" onClick={() => setCmp(true)}>
-          <span>左右分屏对比</span>
-          <em>{cmpRows.filter((r) => r.better).length}/{cmpRows.length} 项改善</em>
+          <span>{t('左右分屏对比')}</span>
+          <em>{t('{a}/{b} 项改善', { a: cmpRows.filter((r) => r.better).length, b: cmpRows.length })}</em>
         </button>
         <button className="hCheck" onClick={() => setCheck(true)}>
           <b style={{ background: GRADE_COLOR[audit.grade] }}>{audit.grade}</b>
-          <span>空间安全检查表 · {audit.score} 分</span>
-          <em>{audit.items.length} 项</em>
+          <span>{t('空间安全检查表 · {n} 分', { n: audit.score })}</span>
+          <em>{t('{n} 项', { n: audit.items.length })}</em>
         </button>
         {PLANS[sceneId] && <button className="hPlan" onClick={() => setProposal(true)}>
-          <span>生成智能改造建议书</span>
-          <em>诊断 · 对策 · 提升幅度</em>
+          <span>{t('生成智能改造建议书')}</span>
+          <em>{t('诊断 · 对策 · 提升幅度')}</em>
         </button>}
-        <div className="hPick">点有人的格子，看它为什么危险</div>
+        <div className="hPick">{t('点有人的格子，看它为什么危险')}</div>
         {sim && sim.defense && <div className="hLegend">
-          <span><i style={{ background: '#8b5cf6' }} />监控盲区</span>
-          <span><i style={{ background: '#e11d48' }} />应急点 · 爆闪灯</span>
-          <span><i style={{ background: '#22d3ee' }} />监控点</span>
+          <span><i style={{ background: '#8b5cf6' }} />{tc('legend', '监控盲区')}</span>
+          <span><i style={{ background: '#e11d48' }} />{tc('legend', '应急点 · 爆闪灯')}</span>
+          <span><i style={{ background: '#22d3ee' }} />{tc('legend', '监控点')}</span>
         </div>}
       </div>}
 
@@ -441,20 +454,20 @@ export default function App() {
             <div className="cause">
               <div className="cHead" ref={anchorRef}>
                 <span className="cDot" />
-                <b>风险成因</b>
+                <b>{t('风险成因')}</b>
                 <em>x {pickInfo.x.toFixed(1)} · z {pickInfo.z.toFixed(1)}</em>
                 <button onClick={() => setPick(null)}>×</button>
               </div>
               <div className="cBig">
-                <b>{pickInfo.cnt}</b><span>人/㎡</span>
-                <i style={{ color: lvlOf(riskScore(pickInfo.cnt))[1] }}>{pickInfo.risk}<small>分</small></i>
+                <b>{pickInfo.cnt}</b><span>{t('人/㎡')}</span>
+                <i style={{ color: lvlOf(riskScore(pickInfo.cnt))[1] }}>{pickInfo.risk}<small>{t('分')}</small></i>
               </div>
               <ul className="cList">
                 {pickInfo.causes.map((c, i) => (
-                  <li key={i}><span>{c.label}</span><b>{c.value}{c.unit || ''}</b></li>
+                  <li key={i}><span>{t(c.label)}</span><b>{t(c.value)}{t(c.unit || '')}</b></li>
                 ))}
               </ul>
-              <div className="cFoot">1 m × 1 m 网格 · 模拟值</div>
+              <div className="cFoot">{t('1 m × 1 m 网格 · 模拟值')}</div>
             </div>
           )}
         </>
@@ -464,25 +477,25 @@ export default function App() {
       {cmp && (
         <>
           <div className="paneTag atL">
-            <span className="ptK">最不利配置 · 基线</span>
+            <span className="ptK">{t('最不利配置 · 基线')}</span>
             <b style={{ color: lvlOf(bRisk)[1] }}>{Math.round(shownBase)}<small>/100</small></b>
-            {baseAudit && <em className="ptG">检查评级<i style={{ color: GRADE_COLOR[baseAudit.grade] }}>{baseAudit.grade}</i></em>}
+            {baseAudit && <em className="ptG">{t('检查评级')}<i style={{ color: GRADE_COLOR[baseAudit.grade] }}>{baseAudit.grade}</i></em>}
           </div>
           <div className="paneTag atR">
-            <span className="ptK">当前配置</span>
+            <span className="ptK">{t('当前配置')}</span>
             <b style={{ color: lvl[1] }}>{Math.round(shownRisk)}<small>/100</small></b>
-            <em className="ptG">检查评级<i style={{ color: GRADE_COLOR[audit.grade] }}>{audit.grade}</i></em>
+            <em className="ptG">{t('检查评级')}<i style={{ color: GRADE_COLOR[audit.grade] }}>{audit.grade}</i></em>
           </div>
           <div className="cmpWrap">
             <div className="cmpBar">
               {cmpRows.map((r) => (
                 <span key={r.k} className={'cbChip' + (r.diff === 0 ? '' : r.better ? ' good' : ' bad')}>
-                  {r.label} <em>{fmt(r.base)}→{fmt(r.cur)}</em>
-                  <b>{r.diff === 0 ? '持平' : (r.better ? '改善' : '变差') + (r.diff > 0 ? '+' : '') + r.diff.toFixed(0) + '%'}</b>
+                  {t(r.label)} <em>{fmt(r.base)}→{fmt(r.cur)}</em>
+                  <b>{r.diff === 0 ? t('持平') : t(r.better ? '改善{v}' : '变差{v}', { v: (r.diff > 0 ? '+' : '') + r.diff.toFixed(0) + '%' })}</b>
                 </span>
               ))}
             </div>
-            <button className="cbX" onClick={() => setCmp(false)}>退出 · Esc</button>
+            <button className="cbX" onClick={() => setCmp(false)}>{t('退出 · Esc')}</button>
           </div>
         </>
       )}
@@ -492,7 +505,7 @@ export default function App() {
         {/* 时间轴 */}
         <div className="timebar">
           <div className="tbL">
-            <b>时间轴</b>
+            <b>{t('时间轴')}</b>
             <em>{fmtT(headT)} / 2:00</em>
           </div>
           <div
@@ -518,22 +531,22 @@ export default function App() {
             <div className="tbHead" style={{ left: (headT / TBLEN) * 100 + '%' }}>
               <span>{headVal}</span>
             </div>
-            {paused && <button className="tbResume" onClick={(e) => { e.stopPropagation(); resume(); }}>回到实时</button>}
+            {paused && <button className="tbResume" onClick={(e) => { e.stopPropagation(); resume(); }}>{t('回到实时')}</button>}
           </div>
-          <div className="tbR">{!curve.length ? '采样中…' : peaks.length ? (TRAIN[sceneId] ? '峰值在列车进站前后' : '峰值即最拥挤时段') : '风险平稳'}</div>
+          <div className="tbR">{t(!curve.length ? '采样中…' : peaks.length ? (TRAIN[sceneId] ? '峰值在列车进站前后' : '峰值即最拥挤时段') : '风险平稳')}</div>
         </div>
 
         <button className="dockHandle" onClick={() => setDock((v) => !v)}>
-          <span>参数 · {def.name}</span>
-          <em>{flow === 'peak' ? '高峰' : '平峰'}</em>
+          <span>{t('参数 · {name}', { name: def.name })}</span>
+          <em>{t(flow === 'peak' ? '高峰' : '平峰')}</em>
           <i className={dock ? 'up' : 'down'} />
         </button>
         <div className="dockBody">
           <div className="dk">
-            <div className="dkLabel">人流量</div>
+            <div className="dkLabel">{t('人流量')}</div>
             <div className="seg">
               {[['off', '平峰'], ['peak', '高峰']].map(([k, n]) => (
-                <button key={k} className={flow === k ? 'on' : ''} onClick={() => setFlow(k)}>{n}</button>
+                <button key={k} className={flow === k ? 'on' : ''} onClick={() => setFlow(k)}>{t(n)}</button>
               ))}
             </div>
           </div>
@@ -541,10 +554,10 @@ export default function App() {
             if (p.t === 'seg') {
               return (
                 <div className="dk" key={p.k}>
-                  <div className="dkLabel">{p.label}</div>
+                  <div className="dkLabel">{t(p.label)}</div>
                   <div className="seg">
                     {p.opts.map(([v, n]) => (
-                      <button key={v} className={params[p.k] === v ? 'on' : ''} onClick={() => setParams({ ...params, [p.k]: v })}>{n}</button>
+                      <button key={v} className={params[p.k] === v ? 'on' : ''} onClick={() => setParams({ ...params, [p.k]: v })}>{t(n)}</button>
                     ))}
                   </div>
                 </div>
@@ -554,9 +567,9 @@ export default function App() {
               const on = !!params[p.k];
               return (
                 <div className="dk" key={p.k}>
-                  <div className="dkLabel">{p.label}</div>
+                  <div className="dkLabel">{t(p.label)}</div>
                   <button className={'pill' + (on ? ' on' : '')} onClick={() => setParams({ ...params, [p.k]: !on })}>
-                    {on ? '开' : '关'}
+                    {t(on ? '开' : '关')}
                   </button>
                 </div>
               );
@@ -564,15 +577,15 @@ export default function App() {
             const active = (p.k === 'stop' && sim && sim.stopped) || (p.k === 'brake' && sim && sim.brakeAt >= 0);
             return (
               <div className="dk" key={p.k}>
-                <div className="dkLabel">事件</div>
+                <div className="dkLabel">{t('事件')}</div>
                 <button className={'act' + (active ? ' on' : '')} onClick={() => onAction(p.k)}>
-                  {p.k === 'stop' ? (active ? '已急停 · 复位' : '紧急停梯') : active ? '已急刹 · 再来' : '急刹'}
+                  {t(p.k === 'stop' ? (active ? '已急停 · 复位' : '紧急停梯') : active ? '已急刹 · 再来' : '急刹')}
                 </button>
               </div>
             );
           })}
           <div className="dk end">
-            <button className="ghost" onClick={() => setParams(defaultsOf(def))}>恢复默认</button>
+            <button className="ghost" onClick={() => setParams(defaultsOf(def))}>{t('恢复默认')}</button>
           </div>
         </div>
       </div>
