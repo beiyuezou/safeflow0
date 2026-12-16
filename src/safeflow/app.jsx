@@ -5,13 +5,13 @@ import { SCENES } from './scenes/index.js';
 import { riskScore } from './engine.js';
 
 const GROUPS = [
-  { g: '站台', ids: ['wait', 'board', 'island'] },
+  { g: '站台', ids: ['wait', 'board', 'island', 'retrofit'] },
   { g: '通道', ids: ['entrance', 'vertical', 'gates', 'corridor', 'tunnel'] },
   { g: '车厢', ids: ['carinside'] },
 ];
 
 const ICON = {
-  wait: '站台', board: '上下', island: '岛式', entrance: '出入', vertical: '垂直',
+  wait: '站台', board: '上下', island: '岛式', retrofit: '改造', entrance: '出入', vertical: '垂直',
   gates: '闸机', corridor: '换乘', tunnel: '隧道', carinside: '车厢',
 };
 
@@ -20,6 +20,7 @@ const THUMB = {
   wait: <><path d="M5 21 22 12 39 21 22 30Z" /><path d="M10 18.5 22 12.5 34 18.5" /><path d="M12 24v3M17 21.5v3M22 19v3M27 21.5v3M32 24v3" /></>,
   board: <><path d="M3 23 21 14 39 23 21 32Z" /><path d="M9 15.5 21 10l12 5.5-12 5.5Z" /><path d="M14 15.5v5M21 12.5v5M28 15.5v5" /></>,
   island: <><path d="M4 22 22 13 40 22 22 31Z" /><path d="M8 24.5 22 17.5l14 7" /><path d="M4 18.5 22 27l18-8.5" /></>,
+  retrofit: <><path d="M4 24 22 15 40 24 22 33Z" /><path d="M10 20v8M18 16v8M28 16v8M36 20v8" /><path d="M7 16 22 9l15 7" /></>,
   entrance: <><path d="M4 12 18 5l8 4-14 7Z" /><path d="M12 16.5 26 9.5l8 4-14 7Z" /><path d="M20 21 34 14l8 4-14 7Z" /></>,
   vertical: <><path d="M4 24 20 16l6 3-16 8Z" /><path d="M18 24 34 16l6 3-16 8Z" /><path d="M8 22l4 2M22 22l4 2" /></>,
   gates: <><path d="M3 26 22 17 41 26 22 35Z" /><path d="M10 24v-6M16 21v-6M22 19.5v-6M28 21v-6M34 24v-6" /></>,
@@ -60,7 +61,7 @@ function useEased(v, ms = 150) {
 }
 
 const TBLEN = 120;
-const TRAIN = { wait: 1, board: 1, island: 1 };
+const TRAIN = { wait: 1, board: 1, island: 1, retrofit: 1 };
 
 export default function App() {
   const [sceneId, setSceneId] = useState(readHash);
@@ -299,7 +300,7 @@ export default function App() {
               <Canvas camera={{ position: [30, 20, 34], fov: 46, near: 0.1, far: 4000 }} dpr={[1, 1.6]}>
                 <color attach="background" args={['#080c12']} />
                 <fog attach="fog" args={['#080c12', 300, 1000]} />
-                <GroundView id={sceneId} simRef={baseRef} ui={{ ...params, mode, rMul: cmpR, phase: Math.PI, flash }} cam={camRef.current} />
+                <GroundView id={sceneId} simRef={baseRef} ui={{ ...defaultsOf(def), ...def.worst, mode, rMul: cmpR, phase: Math.PI, flash }} cam={camRef.current} />
               </Canvas>
             </div>
             <div className="pane">
@@ -359,7 +360,7 @@ export default function App() {
       <div className={'drawer' + (drawer ? ' open' : '')}>
         <div className="dHead">
           <span>场景</span>
-          <em>9 个</em>
+          <em>{SCENES.length} 个</em>
         </div>
         {GROUPS.map((grp) => (
           <div key={grp.g} className="dGroup">
@@ -377,7 +378,7 @@ export default function App() {
             </div>
           </div>
         ))}
-        <div className="dNote">9 个场景 · 全部为模拟数据</div>
+        <div className="dNote">{SCENES.length} 个场景 · 全部为模拟数据</div>
       </div>
 
       {/* 右上风险卡 */}

@@ -1,6 +1,5 @@
-# SafeFlow migration
+# SafeFlow spatial-defense scene
 
-- [x] Inspect the uploaded archive and inventory production capabilities.
-- [x] Adapt the complete simulator to TanStack Start and React 19.
-- [x] Verify simulation rules, all nine scenes, and representative interactions.
-- [x] Record verification results and migration handoff.
+- [x] Add the old-platform retrofit simulation and dedicated 3D view.
+- [x] Register retrofit controls, risk metrics, split comparison and camera settings.
+- [x] Verify retrofit rules and browser interactions, including original versus retrofit states.

@@ -14,6 +14,7 @@ import { DefenseLayer } from './Defense.jsx';
 import { WaitView } from './wait.jsx';
 import { BoardView } from './board.jsx';
 import { IslandView } from './island.jsx';
+import { RetrofitView } from './retrofit.jsx';
 import { EntranceView } from './entrance.jsx';
 import { VerticalView } from './vertical.jsx';
 import { GatesView } from './gates.jsx';
@@ -55,6 +56,7 @@ export function GroundView({ id, simRef, ui, cam, onPick, pick, refs }) {
       {id === 'wait' && <WaitView ui={ui} />}
       {id === 'board' && <BoardView ui={ui} />}
       {id === 'island' && <IslandView ui={ui} />}
+      {id === 'retrofit' && <RetrofitView ui={ui} />}
       {id === 'entrance' && <EntranceView ui={ui} simRef={simRef} />}
       {id === 'vertical' && <VerticalView ui={ui} />}
       {id === 'gates' && <GatesView ui={ui} />}

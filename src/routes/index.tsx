@@ -3,7 +3,7 @@ import SafeFlowApp from "../safeflow/app.jsx";
 import "../safeflow/style.css";
 
 const description =
-  "地铁站三维空间风险沙盘：模拟九个场景的客流密度、最高风险格与改进前后对比。";
+  "地铁站三维空间风险沙盘：模拟十个场景的客流密度、空间防卫弱点与改造前后对比。";
 
 export const Route = createFileRoute("/")({
   ssr: false,

@@ -9,6 +9,7 @@ import {
   sosPoints,
 } from "../safeflow/defense.js";
 import IslandSim from "../safeflow/scenes/island.js";
+import RetrofitSim from "../safeflow/scenes/retrofit.js";
 import WaitSim from "../safeflow/scenes/wait.js";
 
 describe("SafeFlow emergency point reach", () => {
@@ -75,5 +76,42 @@ describe("SafeFlow platform scenes", () => {
     expect(new IslandSim("peak", p).stats.cmp["blind"]).toBeGreaterThan(0);
     expect(new IslandSim("peak", { ...p, mirror: true }).stats.cmp["blind"]).toBe(0);
     expect(new IslandSim("peak", { ...p, columns: false }).stats.cmp["blind"]).toBe(0);
+  });
+});
+
+describe("SafeFlow old-platform retrofit", () => {
+  const original = { screen: "none", guide: false, sos: 0, mirror: false };
+
+  it("screen doors remove the original platform's push-fall exposure", () => {
+    expect(new RetrofitSim("peak", original).stats.cmp["push"]).toBeGreaterThan(0);
+    expect(new RetrofitSim("peak", { ...original, screen: "half" }).stats.cmp["push"]).toBe(0);
+  });
+
+  it("counts people in column blind spots and clears them with mirrors", () => {
+    const before = new RetrofitSim("peak", original).stats.cmp;
+    const after = new RetrofitSim("peak", { ...original, mirror: true }).stats.cmp;
+    expect(before["blind"]).toBeGreaterThan(0);
+    expect(before["hidden"]).toBeGreaterThan(0);
+    expect(after["blind"]).toBe(0);
+    expect(after["hidden"]).toBe(0);
+  });
+
+  it("denser emergency points shorten the farthest help walk", () => {
+    const sparse = new RetrofitSim("peak", original).stats.cmp["sos"] ?? 0;
+    const dense = new RetrofitSim("peak", { ...original, sos: 15 }).stats.cmp["sos"] ?? 0;
+    expect(dense).toBeLessThan(sparse);
+  });
+
+  it("keeps the crowd inside the platform through a full train cycle", () => {
+    const sim = new RetrofitSim("peak", original) as RetrofitSim & {
+      agents: Array<{ x: number; z: number }>;
+    };
+    for (let i = 0; i < 900; i++) sim.step(0.1);
+    for (const agent of sim.agents) {
+      expect(agent.x).toBeGreaterThanOrEqual(-29.2);
+      expect(agent.x).toBeLessThanOrEqual(29.2);
+      expect(agent.z).toBeGreaterThanOrEqual(0.15);
+      expect(agent.z).toBeLessThanOrEqual(5.65);
+    }
   });
 });

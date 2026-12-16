@@ -5,12 +5,13 @@
      worst         “最不利配置”，分屏对比的左屏用它
      cmp           对比指标（d: 0 = 越小越好，1 = 越大越好）
      hint          一句话解释当前参数为什么危险
-     build         (flow, params) => Sim 实例；flow 0 = 平峰，1 = 高峰
-   待补充的两个场景就在这个数组末尾加两项即可。 */
+     build         (flow, params) => Sim 实例；flow = off|peak
+   新场景同时需要在 app.jsx 与 views/index.jsx 注册呈现。 */
 
 import WaitSim from './wait.js';
 import BoardSim from './board.js';
 import IslandSim from './island.js';
+import RetrofitSim from './retrofit.js';
 import EntranceSim from './entrance.js';
 import VerticalSim from './vertical.js';
 import GatesSim from './gates.js';
@@ -78,6 +79,26 @@ export const SCENES = [
     ],
     hint: (p) => `宽 ${p.width} m、${p.screen === 'none' ? '无屏蔽门' : p.screen === 'half' ? '半高屏蔽门' : '全高屏蔽门'}；列车进站前人群向边缘移动。`,
     build: (f, p) => new IslandSim(f, p),
+  },
+  {
+    id: 'retrofit', name: '老旧站台改造', sub: '60 m · 无屏蔽门原状 · 端部楼梯 · 立柱盲区',
+    params: [
+      { k: 'screen', t: 'seg', label: '屏蔽门改造', opts: [['none', '维持无门'], ['half', '半高 1.5 m'], ['full', '全高']], def: 'half' },
+      { k: 'guide', t: 'toggle', label: '候车后移线', desc: '非楼梯人流退到 1.5 m 后，端部聚集仍需屏蔽门防护', def: true },
+      { k: 'sos', t: 'seg', label: '应急点 SOS+AED', opts: [[0, '仅两端'], [30, '每 30 m'], [15, '每 15 m']], def: 30 },
+      { k: 'mirror', t: 'toggle', label: '立柱凸面镜', desc: '补偿老旧立柱造成的监控遮挡', def: true },
+    ],
+    worst: { screen: 'none', guide: false, sos: 0, mirror: false },
+    cmp: [
+      { k: 'push', label: '推落暴露', unit: '人', d: 0 },
+      { k: 'blind', label: '监控盲区', unit: '%', d: 0 },
+      { k: 'hidden', label: '盲区滞留人数', unit: '人', d: 0 },
+      { k: 'sos', label: '最远应急点', unit: 'm', d: 0 },
+      { k: 'edge', label: '边缘 1 m 内人数', unit: '人', d: 0 },
+      { k: 'stair', label: '端部楼梯聚集', unit: '人', d: 0 },
+    ],
+    hint: (p) => `${p.screen === 'none' ? '维持无屏蔽门，边缘推落暴露保留' : p.screen === 'half' ? '半高屏蔽门阻隔站台边缘' : '全高屏蔽门形成完整隔离'}；${p.guide ? '候车后移线只引导普通候车人，端部楼梯聚集仍在' : '无后移引导，候车人可贴近边缘'}。`,
+    build: (f, p) => new RetrofitSim(f, p),
   },
   {
     id: 'entrance', name: '出入口', sub: '街面 ↔ 4 m 口部 ↔ 20 级台阶 · 双向进出',

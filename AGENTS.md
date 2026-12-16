@@ -34,3 +34,4 @@ use the editor.
 - Keep scene simulation classes separate from their Three.js views and camera settings centralized in `views/camcfg.js`, so simulation state and spatial presentation remain independently maintainable.
 - Consume `TunnelSim.smoke()` as the flat `{ x0, x1, thick }` object used by simulation measurements; the view must not assume a nested smoke property.
 - Keep defensible-space measures (emergency point reach, column blind spots, push-fall exposure) as pure functions in `src/safeflow/defense.js`; scenes expose them through `sim.defense` and `views/Defense.jsx` draws them, so every platform scene scores them the same way.
+- In split comparison, render the left view with the scene's `worst` parameters as well as the baseline simulation, so visible barriers, markings and fixtures match the baseline metrics.
