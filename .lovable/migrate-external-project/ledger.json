@@ -11,8 +11,8 @@
       "capability": "application-code",
       "source": "React 18, Vite, Three.js and React Three Fiber application with nine procedural subway-risk scenes",
       "outcome": "migrate",
-      "status": "in_progress",
-      "next_action": "Adapt the complete application to the existing TanStack Start and React 19 project, then verify every scene and shared control."
+      "status": "verified",
+      "next_action": "None. Complete original simulator is active in the Lovable preview."
     },
     {
       "capability": "database-schema",
@@ -95,15 +95,23 @@
       "capability": "cutover",
       "source": "Standalone frontend archive with no deployed service dependencies",
       "outcome": "migrate",
-      "status": "pending",
-      "next_action": "Publish the recreated app when the user is ready; no external cutover is required."
+      "status": "verified",
+      "next_action": "No external cutover required. Publishing remains an optional user action."
     },
     {
       "capability": "verification",
       "source": "Nine scenes, camera modes, parameter controls, cell selection, timeline scrubbing, emergency actions, and split-screen comparison",
       "outcome": "verify",
-      "status": "pending",
-      "next_action": "Run rule tests and browser checks, inspect rendered screenshots, and exercise representative controls and every scene."
+      "status": "verified",
+      "next_action": "None. Build OK; five tests passed; browser verified all nine scenes, risk-cell selection, camera controls, flow and parameter reset, emergency actions, split-screen rendering, and timeline scrub/return with zero runtime errors."
     }
-  ]
+  ],
+  "verification": {
+    "tests": "5 passed across 2 files",
+    "build": "build OK",
+    "browser": "1280x1800 headless Chromium, all nine scenes and representative controls verified, zero page errors",
+    "visual": "Initial scene, tunnel, train interior, scene drawer and both rendered comparison panes inspected",
+    "source_fix": "Corrected tunnel view to read the flat smoke() result",
+    "publication": "Not published; user may publish after preview review."
+  }
 }

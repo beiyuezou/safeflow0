@@ -23,10 +23,11 @@ import { CAMCFG } from './camcfg.js';
 export { CAMCFG };
 
 function SceneReady() {
-  const ready = React.useRef(false);
+  const frames = React.useRef(0);
   useFrame(({ gl }) => {
-    if (ready.current) return;
-    ready.current = true;
+    frames.current += 1;
+    if (frames.current !== 2) return;
+    gl.domElement.setAttribute('data-scene-ready', 'true');
     gl.domElement.closest('.root')?.setAttribute('data-scene-ready', 'true');
   });
   return null;

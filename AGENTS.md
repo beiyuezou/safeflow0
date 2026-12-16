@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## SafeFlow
+- Keep the imported simulator in `src/safeflow` and the home route browser-rendered (`ssr: false`), because Three.js rendering requires a browser.
+- Keep scene simulation classes separate from their Three.js views and camera settings centralized in `views/camcfg.js`, so simulation state and spatial presentation remain independently maintainable.
+- Consume `TunnelSim.smoke()` as the flat `{ x0, x1, thick }` object used by simulation measurements; the view must not assume a nested smoke property.

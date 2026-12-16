@@ -11,9 +11,9 @@ export function TunnelView({ ui, simRef }) {
     const m = smRef.current;
     if (!sim || !m || typeof sim.smoke !== 'function') return;
     const sm = sim.smoke();
-    m.position.x = (sm.smoke.x0 + sm.smoke.x1) / 2;
-    m.scale.x = Math.max(6, sm.smoke.x1 - sm.smoke.x0);
-    m.material.opacity = Math.min(0.6, sm.smoke.thick * 1.5);
+    m.position.x = (sm.x0 + sm.x1) / 2;
+    m.scale.x = Math.max(6, sm.x1 - sm.x0);
+    m.material.opacity = Math.min(0.6, sm.thick * 1.5);
   });
   return (
     <group>
