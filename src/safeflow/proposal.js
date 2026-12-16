@@ -4,9 +4,29 @@
    所有数字都来自模拟推演；造价量级和施工方式是暂定假设，不是报价。 */
 
 import { CHECKLIST, assess } from './standard.js';
-import { reachSeconds } from './defense.js';
+import { PUSH_REACH, WALK_SPEED, reachSeconds } from './defense.js';
 
 export const COST_LEVELS = ['低', '中', '高', '很高'];
+
+/* 作案窗口的时间模型。动作时间没有可直接引用的实测限值，全部标为暂定假设。
+   求助触达只是“被制止”的空间下限：发现、报警、站务到场与列车制动尚未建模。 */
+export const WINDOW_MODEL = {
+  pushAction: 0.8,       // 无阻隔时，从发力到越过边缘的最短动作时间（秒）
+  bufferDepth: PUSH_REACH, // 后移线要求穿越的缓冲纵深（米）
+  approachSpeed: WALK_SPEED,
+};
+
+const round1 = (v) => Math.round(v * 10) / 10;
+
+/* 下手难度 = 最短推落动作时间；作案窗口 = 求助触达时间 − 动作时间。
+   屏蔽门不把难度写成无穷大，而是明确标记为直接推落路径被物理阻断。 */
+export function crimeWindow(params, cmp) {
+  const blocked = params.screen === 'half' || params.screen === 'full';
+  const attack = blocked ? null : round1(WINDOW_MODEL.pushAction + (params.guide ? WINDOW_MODEL.bufferDepth / WINDOW_MODEL.approachSpeed : 0));
+  const response = round1(reachSeconds(Number.isFinite(cmp.sos) ? cmp.sos : 0));
+  const window = blocked ? 0 : round1(Math.max(0, response - attack));
+  return { blocked, attack, response, window, blind: cmp.blind || 0, hidden: cmp.hidden || 0 };
+}
 
 /* 每个场景一份方案定义：对策 → 改哪个参数、针对哪些指标；阶段 → 叠加哪些对策 */
 export const PLANS = {
@@ -118,7 +138,7 @@ export function buildProposal(def, flow, params) {
     const id = JSON.stringify(keys.map((k) => p[k]));
     if (!cache.has(id)) {
       const r = worstCycle(def, flow, p, { seconds: plan.cycle, snapKey: plan.snapKey });
-      cache.set(id, { ...r, params: p, audit: assess(def.id, { cmp: r.cmp, peak: r.peak }) });
+      cache.set(id, { ...r, params: p, window: crimeWindow(p, r.cmp), audit: assess(def.id, { cmp: r.cmp, peak: r.peak }) });
     }
     return cache.get(id);
   };
@@ -164,7 +184,7 @@ export function buildProposal(def, flow, params) {
     const r = run(sp);
     const step = r.audit.score - prev;
     prev = r.audit.score;
-    return { id: s.id, name: s.name, note: s.note, params: sp, audit: r.audit, cmp: r.cmp, step,
+    return { id: s.id, name: s.name, note: s.note, params: sp, audit: r.audit, cmp: r.cmp, window: r.window, step,
       gain: r.audit.score - base.audit.score, cost: Math.max(...s.measures.map((id) => plan.measures.find((m) => m.id === id).cost)),
       current: same(sp, params, keys) };
   });
@@ -177,8 +197,17 @@ export function buildProposal(def, flow, params) {
     covered: targeted.has(it.k), text: (plan.beyond && plan.beyond[it.k]) || '',
   }));
 
+  const windowRows = [
+    { id: 'base', name: '原状', note: '无屏蔽门 · 无后移线 · 应急点仅两端', current: same(worst, params, keys), ...base.window },
+    ...stages.map((s) => ({ id: s.id, name: s.name, note: s.note, current: s.current, ...s.window })),
+  ];
+  if (!windowRows.some((r) => r.current)) {
+    windowRows.splice(1, 0, { id: 'now', name: '当前配置', note: '自定义对策组合', current: true, ...now.window });
+  }
+
   return {
     flow, base, now, kpis, diagnosis, measures, stages, recommended, residual, unmodeled: plan.unmodeled,
+    windowModel: WINDOW_MODEL, windowRows,
     gain: now.audit.score - base.audit.score,
     vetoBase: base.audit.veto.length > 0, vetoNow: now.audit.veto.length > 0,
     unchanged: same(worst, params, keys), cycle: plan.cycle, runs: cache.size,

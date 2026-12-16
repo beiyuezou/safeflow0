@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { REFS } from './standard.js';
 import { GRADE_COLOR } from './Checklist.jsx';
-import { buildProposal, COST_LEVELS } from './proposal.js';
+import { buildProposal, COST_LEVELS, improvement } from './proposal.js';
 
 const num = (v) => (!Number.isFinite(v) ? '—' : Number.isInteger(v) ? v : Math.abs(v) < 10 ? v.toFixed(1) : Math.round(v));
 /* 2% 以内的差别是人群抖动造成的，不当作改善或变差 */
@@ -47,6 +47,94 @@ function Plan({ run, title, grade }) {
         ))}
       </svg>
     </figure>
+  );
+}
+
+const secs = (v) => (Number.isFinite(v) ? `${v.toFixed(1)} s` : '—');
+
+function TimeTrack({ title, w, scale }) {
+  const attack = w.attack || 0;
+  const attackPct = (attack / scale) * 100;
+  const windowPct = (w.window / scale) * 100;
+  const responsePct = (w.response / scale) * 100;
+  const summary = w.blocked
+    ? `${title}：屏蔽门阻断直接推落路径，求助触达下限 ${secs(w.response)}`
+    : `${title}：最短推落动作 ${secs(w.attack)}，求助触达下限 ${secs(w.response)}，作案窗口 ${secs(w.window)}`;
+  return (
+    <div className="ppTimeRow">
+      <div className="ppTimeName"><b>{title}</b><span>{w.blocked ? '直接推落已阻断' : `${secs(w.attack)} 后可完成动作`}</span></div>
+      <div className={'ppTimeTrack' + (w.blocked ? ' blocked' : '')} role="img" aria-label={summary}>
+        {w.blocked ? <span>屏蔽门切断直接推落路径</span> : (
+          <>
+            <i className="attack" style={{ width: attackPct + '%' }} />
+            <i className="open" style={{ left: attackPct + '%', width: windowPct + '%' }} />
+            <b style={{ left: responsePct + '%' }} />
+          </>
+        )}
+      </div>
+      <div className="ppTimeReach"><b>{secs(w.response)}</b><span>求助触达</span></div>
+    </div>
+  );
+}
+
+function WindowSection({ d }) {
+  const bw = d.base.window, nw = d.now.window;
+  const scale = Math.max(1, ...d.windowRows.map((r) => r.response));
+  const cards = [
+    { k: 'attack', label: '下手难度', sub: '最短推落动作时间 · 越长越难', base: bw.attack, cur: nw.attack,
+      value: nw.blocked ? '物理阻断' : secs(nw.attack), pct: nw.blocked ? 100 : improvement(bw.attack, nw.attack, true) },
+    { k: 'response', label: '被制止时间 · 空间下限', sub: '最远乘客走到 SOS / AED · 越短越好', base: bw.response, cur: nw.response,
+      value: secs(nw.response), pct: improvement(bw.response, nw.response) },
+    { k: 'window', label: '作案窗口', sub: '求助触达 − 推落动作 · 越短越好', base: bw.window, cur: nw.window,
+      value: nw.blocked ? '已切断' : secs(nw.window), pct: improvement(bw.window, nw.window) },
+  ];
+  return (
+    <section className="ppSec ppWindowSec">
+      <h3>作案窗口时间对比<small>不同方案下的下手难度与求助触达</small></h3>
+      <div className="ppWindowCards">
+        {cards.map((c) => (
+          <article key={c.k} className="ppWindowCard">
+            <span>{c.label}</span>
+            <b>{c.value}</b>
+            <em>原状 {secs(c.base)}</em>
+            <i className={'ppPct' + pctClass(c.pct)}>{c.k === 'attack' && nw.blocked ? '直接推落路径已切断' : pctText(c.pct)}</i>
+            <small>{c.sub}</small>
+          </article>
+        ))}
+      </div>
+
+      <div className="ppTimeCompare">
+        <TimeTrack title="原状" w={bw} scale={scale} />
+        <TimeTrack title="当前配置" w={nw} scale={scale} />
+        <div className="ppTimeLegend">
+          <span><i className="attack" />最短推落动作</span>
+          <span><i className="open" />作案窗口</span>
+          <span><i className="reach" />求助触达时刻</span>
+        </div>
+      </div>
+
+      <div className="ppWindowTableWrap">
+        <table className="ppWindowTable">
+          <thead><tr><th>改造方案</th><th>推落动作</th><th>求助触达<small>空间下限</small></th><th>作案窗口</th></tr></thead>
+          <tbody>
+            {d.windowRows.map((r) => (
+              <tr key={r.id} className={r.current ? 'cur' : ''}>
+                <td><b>{r.name}</b>{r.current && <em>当前</em>}<small>{r.note}</small></td>
+                <td>{r.blocked ? '物理阻断' : secs(r.attack)}</td>
+                <td>{secs(r.response)}</td>
+                <td className={r.blocked ? 'good' : ''}>{r.blocked ? '已切断' : secs(r.window)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="ppAssumption">
+        <span className="ckType guess">假设</span>
+        <p>无屏蔽门时，最短推落动作暂定为 {d.windowModel.pushAction} s；有后移线时，再按 {d.windowModel.approachSpeed} m/s 穿越 {d.windowModel.bufferDepth} m 缓冲区。求助触达按一个周期内“最远乘客到最近 SOS / AED”的距离计算。</p>
+        <p>当前配置仍有 {nw.blind}% 监控盲区、最多 {nw.hidden} 人在盲区滞留；它会影响发现机会，但不硬折算成没有依据的秒数。实际发现、报警、站务到场与列车制动尚未建模，因此“求助触达”不是事件一定在该秒数被制止的承诺。</p>
+      </div>
+    </section>
   );
 }
 
@@ -137,6 +225,8 @@ function Body({ d, onApply }) {
           </ol>
         )}
       </section>
+
+      <WindowSection d={d} />
 
       <section className="ppSec">
         <h3>指标提升<small>原状 → 当前配置，一个进站周期内的最不利值</small></h3>

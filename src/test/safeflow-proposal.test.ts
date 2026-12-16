@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { SCENES } from "../safeflow/scenes/index.js";
-import { buildProposal, improvement } from "../safeflow/proposal.js";
+import { buildProposal, crimeWindow, improvement } from "../safeflow/proposal.js";
 
 const retrofit = SCENES.find((s) => s.id === "retrofit");
 const current = { screen: "half", guide: true, sos: 30, mirror: true };
@@ -13,6 +13,44 @@ describe("SafeFlow retrofit proposal", () => {
     expect(improvement(20, 30)).toBe(-50);
     expect(improvement(1, 1.5, true)).toBe(50);
     expect(improvement(0, 0)).toBeNull();
+  });
+
+  it("treats the unprotected platform as an immediate push action with a help-reach window", () => {
+    expect(crimeWindow({ screen: "none", guide: false }, { sos: 24 })).toMatchObject({
+      blocked: false,
+      attack: 0.8,
+      response: 20,
+      window: 19.2,
+    });
+  });
+
+  it("makes a set-back waiting line increase attack friction and reduce the opportunity window", () => {
+    expect(crimeWindow({ screen: "none", guide: true }, { sos: 24 })).toMatchObject({
+      blocked: false,
+      attack: 2.1,
+      response: 20,
+      window: 17.9,
+    });
+  });
+
+  it("reports a screen door as a blocked direct push path, not an invented stopping time", () => {
+    expect(crimeWindow({ screen: "half", guide: true }, { sos: 6 })).toMatchObject({
+      blocked: true,
+      attack: null,
+      response: 5,
+      window: 0,
+    });
+  });
+
+  it("compares attack friction and help reach for every staged retrofit", () => {
+    const p = buildProposal(retrofit, "peak", current);
+    if (!p) throw new Error("retrofit scene has no proposal plan");
+    const byId = Object.fromEntries(p.windowRows.map((r) => [r.id, r]));
+    expect(byId["base"]?.attack).toBe(0.8);
+    expect(byId["s1"]?.attack).toBe(2.1);
+    expect(byId["s2"]?.response).toBeLessThan(byId["s1"]?.response ?? Infinity);
+    expect(byId["s3"]).toMatchObject({ blocked: true, attack: null, window: 0 });
+    expect(byId["now"]?.current).toBe(true);
   });
 
   it("compares the current retrofit against the unprotected baseline over one train cycle", () => {

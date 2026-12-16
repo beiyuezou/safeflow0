@@ -359,7 +359,43 @@ html,body{margin:0;height:100%;background:#06090e;color:#e9eff7;font-family:-app
 .ppIdeas{margin:0 0 10px;padding-left:18px;font-size:11.5px;line-height:1.75;color:#93a7bd}
 .ppFine p{margin:0 0 6px;font-size:11px;line-height:1.65;color:#7d90a6}
 .ppFine ol{margin:6px 0 10px;padding-left:18px;font-size:11px;line-height:1.7;color:#7d90a6}
-@media (max-width:520px){.ppLeap{gap:8px}.ppG{width:88px}.ppG b{font-size:36px}.ppArrow{min-width:48px}}
+.ppWindowCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.ppWindowCard{min-width:0;padding:12px;border-radius:12px;background:linear-gradient(145deg,rgba(56,189,248,.08),rgba(255,255,255,.025));border:1px solid rgba(126,165,205,.14);display:flex;flex-direction:column;align-items:flex-start}
+.ppWindowCard>span{font-size:11px;color:#93a7bd}
+.ppWindowCard>b{margin-top:6px;font-size:25px;line-height:1.1;color:#e9eff7;font-variant-numeric:tabular-nums}
+.ppWindowCard>em{margin-top:4px;font-style:normal;font-size:10.5px;color:#7d90a6}
+.ppWindowCard>i{margin-top:7px;font-style:normal}
+.ppWindowCard>small{margin-top:7px;font-size:10px;line-height:1.5;color:#6c8098}
+.ppTimeCompare{padding:11px 12px;margin-bottom:12px;border-radius:12px;background:rgba(255,255,255,.025);border:1px solid rgba(126,165,205,.1)}
+.ppTimeRow{display:grid;grid-template-columns:94px minmax(0,1fr) 68px;gap:10px;align-items:center;margin:7px 0}
+.ppTimeName,.ppTimeReach{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ppTimeName b{font-size:11.5px}.ppTimeName span,.ppTimeReach span{font-size:9.5px;color:#7d90a6}
+.ppTimeReach{text-align:right}.ppTimeReach b{font-size:12px;color:#86efac;font-variant-numeric:tabular-nums}
+.ppTimeTrack{position:relative;height:20px;border-radius:5px;background:rgba(255,255,255,.045)}
+.ppTimeTrack i{position:absolute;top:0;bottom:0}
+.ppTimeTrack i.attack{left:0;background:rgba(239,68,68,.65);border-radius:5px 0 0 5px}
+.ppTimeTrack i.open{background:rgba(245,158,11,.42)}
+.ppTimeTrack>b{position:absolute;top:-3px;bottom:-3px;width:2px;background:#22c55e;box-shadow:0 0 8px rgba(34,197,94,.65);transform:translateX(-1px)}
+.ppTimeTrack.blocked{display:grid;place-items:center;background:rgba(34,197,94,.13);border:1px solid rgba(34,197,94,.28)}
+.ppTimeTrack.blocked>span{font-size:10px;color:#86efac}
+.ppTimeLegend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0 104px;font-size:9.5px;color:#7d90a6}
+.ppTimeLegend span{display:flex;align-items:center;gap:5px}
+.ppTimeLegend i{display:inline-block;width:12px;height:6px;border-radius:2px}
+.ppTimeLegend i.attack{background:rgba(239,68,68,.65)}.ppTimeLegend i.open{background:rgba(245,158,11,.55)}.ppTimeLegend i.reach{width:2px;height:10px;background:#22c55e}
+.ppWindowTableWrap{overflow-x:auto;margin-bottom:12px;border-radius:10px;border:1px solid rgba(126,165,205,.12)}
+.ppWindowTable{width:100%;border-collapse:collapse;font-size:11px;font-variant-numeric:tabular-nums}
+.ppWindowTable th{padding:8px 9px;text-align:left;background:rgba(255,255,255,.035);color:#7d90a6;font-size:10px;font-weight:500;white-space:nowrap}
+.ppWindowTable th small{display:block;font-size:9px;font-weight:400;color:#5c7186}
+.ppWindowTable td{padding:9px;border-top:1px solid rgba(126,165,205,.09);color:#cfdbe9;white-space:nowrap}
+.ppWindowTable td:first-child{white-space:normal;min-width:170px}
+.ppWindowTable td:first-child b{font-size:11px;font-weight:600}
+.ppWindowTable td:first-child em{display:inline-block;margin-left:6px;padding:0 4px;border-radius:4px;font-style:normal;font-size:9px;color:#86efac;border:1px solid rgba(34,197,94,.4)}
+.ppWindowTable td:first-child small{display:block;margin-top:2px;color:#6c8098;font-size:9.5px}
+.ppWindowTable tr.cur{background:rgba(56,189,248,.06)}
+.ppWindowTable td.good{color:#86efac}
+.ppAssumption{padding:10px 11px;margin-bottom:10px;border-radius:10px;background:rgba(245,158,11,.055);border:1px solid rgba(245,158,11,.14)}
+.ppAssumption p{margin:4px 0 0;font-size:10.5px;line-height:1.65;color:#a99f85}
+@media (max-width:520px){.ppLeap{gap:8px}.ppG{width:88px}.ppG b{font-size:36px}.ppArrow{min-width:48px}.ppWindowCards{grid-template-columns:1fr}.ppTimeRow{grid-template-columns:68px minmax(0,1fr) 52px;gap:6px}.ppTimeName span{font-size:8.5px}.ppTimeLegend{margin-left:74px}.ppWindowTable{min-width:480px}}
 @media (prefers-reduced-motion:no-preference){
   .ppBody>section{animation:ppIn .45s ease both}
   .ppBody>section:nth-child(2){animation-delay:.06s}.ppBody>section:nth-child(3){animation-delay:.12s}.ppBody>section:nth-child(n+4){animation-delay:.18s}

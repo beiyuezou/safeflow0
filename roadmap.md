@@ -8,4 +8,6 @@
 # Retrofit proposal
 
 - [x] Proposal panel in the old-platform retrofit scene: diagnosis, measures, improvement percentages, staged route.
+- [x] Compare attack friction, help-reach lower bound and the resulting crime window across the baseline and staged retrofits.
 - [ ] Replace assumed cost and works levels with real figures — waits on quotes or engineering input from the user.
+- [ ] Calibrate the push-action time and response model with expert review or observed data; SOS reach is only a spatial lower bound on intervention, never a guarantee of being stopped.
