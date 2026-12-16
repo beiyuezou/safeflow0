@@ -396,7 +396,7 @@ export default function App() {
           <div><b>{Number.isFinite(stats && stats.peak) ? stats.peak.toFixed(1) : '—'}</b><span>全站峰值 人/㎡</span></div>
         </div>
         <div className="hChips">
-          {(stats ? stats.nums : []).slice(1, 4).map((n, i) => (
+          {(stats ? stats.nums : []).slice(1, 5).map((n, i) => (
             <span key={i} className={'kchip' + (n.warn ? ' warn' : '')}>{n.label} {n.value}{n.unit || ''}</span>
           ))}
         </div>
@@ -405,6 +405,11 @@ export default function App() {
           <em>{cmpRows.filter((r) => r.better).length}/{cmpRows.length} 项改善</em>
         </button>
         <div className="hPick">点有人的格子，看它为什么危险</div>
+        {sim && sim.defense && <div className="hLegend">
+          <span><i style={{ background: '#8b5cf6' }} />监控盲区</span>
+          <span><i style={{ background: '#e11d48' }} />应急点</span>
+          <span><i style={{ background: '#22d3ee' }} />监控点</span>
+        </div>}
       </div>}
 
       {/* 选格成因卡 + 引线 */}

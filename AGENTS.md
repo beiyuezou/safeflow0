@@ -33,3 +33,4 @@ use the editor.
 - Keep the imported simulator in `src/safeflow` and the home route browser-rendered (`ssr: false`), because Three.js rendering requires a browser.
 - Keep scene simulation classes separate from their Three.js views and camera settings centralized in `views/camcfg.js`, so simulation state and spatial presentation remain independently maintainable.
 - Consume `TunnelSim.smoke()` as the flat `{ x0, x1, thick }` object used by simulation measurements; the view must not assume a nested smoke property.
+- Keep defensible-space measures (emergency point reach, column blind spots, push-fall exposure) as pure functions in `src/safeflow/defense.js`; scenes expose them through `sim.defense` and `views/Defense.jsx` draws them, so every platform scene scores them the same way.

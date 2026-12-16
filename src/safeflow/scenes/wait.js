@@ -4,6 +4,7 @@
    单位：米 / 秒 / 人 · 网格见 engine.js 的 Grid */
 
 import { Grid, mulberry32, topCell, separate } from '../engine.js';
+import { buildDefense, defenseInfo, sosPoints, reachSeconds } from '../defense.js';
 /* ------------------------------------------------------------ */
 
 /* ================= 1. 站台等车 ================= */
@@ -14,6 +15,15 @@ class WaitSim {
     this.doors = [-25, -15, -5, 5, 15, 25];
     this.edge = p.screen === 'full' ? 1.05 : p.screen === 'half' ? 0.8 : 0.15;
     this.grid = new Grid(-40, 40, -6, 6);
+    /* 空间防卫：应急点靠后墙，监控点吊在站台两端、与立柱同一排 */
+    this.defense = buildDefense({
+      grid: this.grid, screen: p.screen, mirror: p.mirror,
+      sos: sosPoints(-40, 40, p.sos || 0, 5.6),
+      cams: [{ x: -39.5, z: 3.2 }, { x: 39.5, z: 3.2 }],
+      cols: [-34, -14, 14, 34].map((x) => ({ x, z: 3.2, r: 0.2 })),
+      inside: (x, z) => z > 0 && z < 6,
+      edgeDist: (x, z) => z,
+    });
     this.agents = [];
     const n = flow === 'peak' ? 260 : 100;
     for (let i = 0; i < n; i++) {
@@ -34,21 +44,28 @@ class WaitSim {
   }
   measure() {
     const g = this.grid; g.clear();
-    let band = 0, front = 0;
+    const df = this.defense;
+    let band = 0, front = 0, push = 0, far = 0;
     for (const a of this.agents) {
       g.hit(a.x, a.z);
+      const q = df.at(a.x, a.z);
+      if (q.exposed) push++;
+      far = Math.max(far, q.sosDist);
       if (a.z < this.edge + 0.55) band++;
       if (a.z < 1.2 && this.doors.some((d) => Math.abs(d - a.x) < 1.0)) front++;
     }
-    const top = topCell(g, (x, z) => (z < this.edge + 0.6 ? 10 : 0));
+    const top = topCell(g, (x, z) => (z < this.edge + 0.6 ? 10 : 0) + df.extra(x, z));
     let peak = 0, near = 0, nc = 0;
     for (let i = 0; i < g.f.length; i++) peak = Math.max(peak, g.f[i]);
     for (const a of this.agents) { if (a.z < this.edge + 1.0) { near++; } }
     this.stats = {
       top, peak,
-      cmp: { band, edge: near, front },
+      cmp: { band, edge: near, front, push, blind: df.blindPct, sos: Math.round(far) },
       nums: [
         { label: '警戒带内人数', value: band, warn: band > 6 },
+        { label: '推落暴露', value: push, unit: '人', warn: push > 0 },
+        { label: '监控盲区', value: df.blindPct, unit: '%', warn: df.blindPct > 5 },
+        { label: '最远应急点', value: `${Math.round(far)} m/${Math.round(reachSeconds(far))} s`, warn: far > 30 },
         { label: '边缘 1 m 内人数', value: near, warn: near > 40 },
         { label: '站台最高密度', value: peak.toFixed(1), unit: '人/㎡', warn: peak > 4 },
         { label: '在站人数', value: this.agents.length, unit: '人' },
@@ -62,7 +79,7 @@ WaitSim.prototype.info = function (x, z) {
   return [
     { label: '距站台边缘', value: z.toFixed(2), unit: 'm' },
     { label: '距最近车门', value: d.toFixed(1), unit: 'm' },
-    { label: '屏蔽门', value: this.p.screen === 'none' ? '无，人群直接贴边' : this.p.screen === 'half' ? '半高 1.5 m' : '全高' },
+    ...defenseInfo(this.defense, x, z),
   ];
 };
 

@@ -220,3 +220,7 @@ html,body{margin:0;height:100%;background:#06090e;color:#e9eff7;font-family:-app
 .hPick{margin-top:7px;font-size:10px;color:#5c7186;text-align:center}
 .hScore b{transition:color .18s}
 .hBar i{transition:width .18s ease, background .18s}
+
+.hLegend{display:flex;justify-content:center;gap:10px;margin-top:7px;font-size:10px;color:#8ea3b9}
+.hLegend span{display:flex;align-items:center;gap:4px}
+.hLegend i{width:8px;height:8px;border-radius:2px;display:inline-block}

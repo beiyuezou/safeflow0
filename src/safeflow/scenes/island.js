@@ -4,6 +4,7 @@
    单位：米 / 秒 / 人 · 网格见 engine.js 的 Grid */
 
 import { Grid, clamp, mulberry32, topCell, separate } from '../engine.js';
+import { buildDefense, defenseInfo, sosPoints, reachSeconds } from '../defense.js';
 /* ------------------------------------------------------------ */
 
 /* ================= 3. 岛式站台 ================= */
@@ -14,6 +15,14 @@ class IslandSim {
     this.W = p.width;
     this.edge = p.screen === 'full' ? 1.15 : p.screen === 'half' ? 0.85 : 0.12;
     this.grid = new Grid(-60, 60, -this.W / 2, this.W / 2);
+    /* 空间防卫：应急点与监控点都在站台中轴线上，监控点吊在两端 */
+    this.defense = buildDefense({
+      grid: this.grid, screen: p.screen, mirror: p.mirror,
+      sos: sosPoints(-60, 60, p.sos || 0, 0),
+      cams: [{ x: -58.5, z: 0 }, { x: 58.5, z: 0 }],
+      cols: p.columns ? [-48, -32, 32, 48].map((x) => ({ x, z: 0, r: 0.3 })) : [],
+      edgeDist: (x, z) => this.W / 2 - Math.abs(z),
+    });
     this.agents = [];
     this.t = 0;
     const n = flow === 'peak' ? (this.W >= 12 ? 300 : this.W >= 10 ? 250 : 210) : 90;
@@ -43,22 +52,29 @@ class IslandSim {
   }
   measure() {
     const g = this.grid; g.clear();
-    let band = 0, mz = 0;
+    const df = this.defense;
+    let band = 0, mz = 0, push = 0, far = 0;
     for (const a of this.agents) {
       g.hit(a.x, a.z);
+      const q = df.at(a.x, a.z);
+      if (q.exposed) push++;
+      far = Math.max(far, q.sosDist);
       if (Math.abs(a.z) > this.W / 2 - 0.62) band++;
       mz = Math.max(mz, Math.abs(a.z));
     }
     const near = Math.max(0.02, this.W / 2 - mz);
     let peak = 0;
     for (let i = 0; i < g.f.length; i++) peak = Math.max(peak, g.f[i]);
-    const top = topCell(g, (x, z) => (Math.abs(Math.abs(z) - this.W / 2) < 1.2 ? 14 : 0));
+    const top = topCell(g, (x, z) => (Math.abs(Math.abs(z) - this.W / 2) < 1.2 ? 14 : 0) + df.extra(x, z));
     this.stats = {
       top, peak,
-      cmp: { band, near: +near.toFixed(2), peak },
+      cmp: { band, near: +near.toFixed(2), peak, push, blind: df.blindPct, sos: Math.round(far) },
       nums: [
         { label: '警戒带内人数', value: band, warn: band > 20 },
-        { label: '最近乘客距边缘', value: near.toFixed(2), unit: 'm', warn: near < 1 }, 
+        { label: '推落暴露', value: push, unit: '人', warn: push > 0 },
+        { label: '监控盲区', value: df.blindPct, unit: '%', warn: df.blindPct > 5 },
+        { label: '最远应急点', value: `${Math.round(far)} m/${Math.round(reachSeconds(far))} s`, warn: far > 30 },
+        { label: '最近乘客距边缘', value: near.toFixed(2), unit: 'm', warn: near < 1 },
         { label: '站台最高密度', value: peak.toFixed(1), unit: '人/㎡', warn: peak > 4 },
         { label: `距下次进站`, value: Math.round(120 - (this.t % 120)), unit: 's' },
       ],
@@ -72,7 +88,7 @@ IslandSim.prototype.info = function (x, z) {
   return [
     { label: '距站台边缘', value: edgeD.toFixed(2), unit: 'm' },
     { label: '距楼梯口', value: st.toFixed(1), unit: 'm' },
-    { label: '屏蔽门', value: this.p.screen === 'none' ? '无' : this.p.screen === 'half' ? '半高 1.5 m' : '全高' },
+    ...defenseInfo(this.defense, x, z),
   ];
 };
 

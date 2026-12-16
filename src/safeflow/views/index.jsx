@@ -10,6 +10,7 @@ import { Crowd } from './Crowd.jsx';
 import { RiskRing } from './RiskRing.jsx';
 import { PickLayer } from './PickLayer.jsx';
 import { Leader } from './Leader.jsx';
+import { DefenseLayer } from './Defense.jsx';
 import { WaitView } from './wait.jsx';
 import { BoardView } from './board.jsx';
 import { IslandView } from './island.jsx';
@@ -60,6 +61,7 @@ export function GroundView({ id, simRef, ui, cam, onPick, pick, refs }) {
       {id === 'corridor' && <CorridorView ui={ui} />}
       {id === 'tunnel' && <TunnelView ui={ui} simRef={simRef} />}
       {id === 'carinside' && <CarInsideView ui={ui} simRef={simRef} />}
+      <DefenseLayer simRef={simRef} />
       <CellGrid simRef={simRef} cellY={cellY} cellIn={cellIn} phase={ui.phase || 0} flash={ui.flash || 0} />
       {onPick && <PickLayer simRef={simRef} onPick={onPick} cellY={cellY} />}
       {refs && <Leader pick={pick} cellY={cellY} dotRef={refs.dot} svgRef={refs.svg} anchorRef={refs.anchor} />}
