@@ -14,7 +14,7 @@ class RetrofitSim {
     this.flow = flow; this.p = p;
     const r = this.rnd = mulberry32(1010);
     this.doors = DOORS;
-    this.edge = p.screen === 'full' ? 1.05 : p.screen === 'half' ? 0.8 : 0.15;
+    this.edge = p.screen === 'full' ? 1.05 : p.screen === 'half' ? 0.8 : p.screen === 'rope' ? 0.45 : 0.15;
     this.grid = new Grid(-30, 30, 0, 6);
     this.defense = buildDefense({
       grid: this.grid, screen: p.screen, mirror: p.mirror,
@@ -66,6 +66,14 @@ class RetrofitSim {
       a.z = clamp(a.z, minZ, 5.65);
     }
     this.measure();
+  }
+
+  /* 给视图用的进站信号：60–80 s 列车逼近，80–90 s 停稳。
+     绳索门只在列车停稳后升起（2 s 升、2 s 降），其余时间落下阻隔边缘。 */
+  signal() {
+    const ph = this.t % 90;
+    const lift = ph < 80 ? 0 : ph < 82 ? (ph - 80) / 2 : ph < 88 ? 1 : (90 - ph) / 2;
+    return { approaching: ph > 60 && ph < 80, stopped: ph >= 80, lift: this.p.screen === 'rope' ? lift : 0 };
   }
 
   measure() {

@@ -427,7 +427,7 @@ export default function App() {
         <div className="hPick">点有人的格子，看它为什么危险</div>
         {sim && sim.defense && <div className="hLegend">
           <span><i style={{ background: '#8b5cf6' }} />监控盲区</span>
-          <span><i style={{ background: '#e11d48' }} />应急点</span>
+          <span><i style={{ background: '#e11d48' }} />应急点 · 爆闪灯</span>
           <span><i style={{ background: '#22d3ee' }} />监控点</span>
         </div>}
       </div>}

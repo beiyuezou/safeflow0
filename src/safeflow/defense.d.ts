@@ -26,5 +26,6 @@ export function blindMap(
   cols: Pillar[],
   inside?: (x: number, z: number) => boolean,
 ): BlindMap;
+export function barrierName(screen: unknown): string | null;
 export function pushExposed(edgeDist: number, screen: string): boolean;
 export function defenseExtra(input: { exposed: boolean; blind: boolean; sosDist: number }): number;

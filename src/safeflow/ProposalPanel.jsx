@@ -28,7 +28,7 @@ function Plan({ run, title, grade }) {
         {L.guide && <path d={`M0 ${Y(1.5)}H${w}`} stroke="#facc15" strokeWidth="1.2" strokeDasharray="7 5" />}
         {L.blindCells.map((c, i) => <rect key={i} x={X(c.x) - 5} y={Y(c.z) - 5} width="10" height="10" fill="rgba(139,92,246,.42)" />)}
         {L.doors.map((d) => <path key={d} d={`M${X(d) - 7} ${top}H${X(d) + 7}`} stroke="#93a7bd" strokeWidth="3" />)}
-        <path d={`M0 ${top}H${w}`} stroke={open ? '#ef4444' : '#22c55e'} strokeWidth={open ? 1.2 : 2.6} strokeDasharray={L.screen === 'half' ? '10 3' : ''} />
+        <path d={`M0 ${top}H${w}`} stroke={open ? '#ef4444' : '#22c55e'} strokeWidth={open ? 1.2 : 2.6} strokeDasharray={L.screen === 'half' ? '10 3' : L.screen === 'rope' ? '2 3' : ''} />
         {run.snap.map((a, i) => (
           <circle key={i} cx={X(a.x)} cy={Y(a.z)} r="1.9" fill={a.exposed ? '#ef4444' : a.blind ? '#c4b5fd' : '#7f93a9'} opacity={a.exposed || a.blind ? 1 : 0.75} />
         ))}
@@ -58,13 +58,13 @@ function TimeTrack({ title, w, scale }) {
   const windowPct = (w.window / scale) * 100;
   const responsePct = (w.response / scale) * 100;
   const summary = w.blocked
-    ? `${title}：屏蔽门阻断直接推落路径，求助触达下限 ${secs(w.response)}`
+    ? `${title}：${w.barrier}阻断直接推落路径，求助触达下限 ${secs(w.response)}`
     : `${title}：最短推落动作 ${secs(w.attack)}，求助触达下限 ${secs(w.response)}，作案窗口 ${secs(w.window)}`;
   return (
     <div className="ppTimeRow">
       <div className="ppTimeName"><b>{title}</b><span>{w.blocked ? '直接推落已阻断' : `${secs(w.attack)} 后可完成动作`}</span></div>
       <div className={'ppTimeTrack' + (w.blocked ? ' blocked' : '')} role="img" aria-label={summary}>
-        {w.blocked ? <span>屏蔽门切断直接推落路径</span> : (
+        {w.blocked ? <span>{w.barrier}切断直接推落路径</span> : (
           <>
             <i className="attack" style={{ width: attackPct + '%' }} />
             <i className="open" style={{ left: attackPct + '%', width: windowPct + '%' }} />
@@ -190,7 +190,7 @@ function Body({ d, onApply }) {
             ? '当前就是无屏蔽门的原状配置。下面的分步路线给出可以逐级套用的方案。'
             : `按当前配置，空间安全评级从 ${b.grade} 级 ${b.score} 分变为 ${n.grade} 级 ${n.score} 分。`}
           {d.vetoBase && !d.vetoNow && <span className="ppOk">推落暴露的一票否决已解除。</span>}
-          {d.vetoNow && <span className="ppBad">推落暴露仍在最差档，总评最高只能到 D——需要屏蔽门这类物理阻隔才能解除。</span>}
+          {d.vetoNow && <span className="ppBad">推落暴露仍在最差档，总评最高只能到 D——需要屏蔽门或绳索门这类物理阻隔才能解除。</span>}
         </p>
       </section>
 
@@ -204,7 +204,7 @@ function Body({ d, onApply }) {
           <span><i style={{ background: 'rgba(139,92,246,.6)' }} />监控盲区</span>
           <span><i style={{ background: '#e11d48' }} />应急点</span>
           <span><i style={{ background: '#22d3ee' }} />监控点 / 凸面镜</span>
-          <span><i style={{ background: '#22c55e' }} />屏蔽门</span>
+          <span><i style={{ background: '#22c55e' }} />屏蔽门 / 绳索门</span>
           <span><i style={{ background: '#facc15' }} />候车后移线</span>
         </div>
       </section>

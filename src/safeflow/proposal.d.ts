@@ -8,6 +8,7 @@ export interface CycleResult {
 }
 export interface CrimeWindow {
   blocked: boolean;
+  barrier: string | null;
   attack: number | null;
   response: number;
   window: number;

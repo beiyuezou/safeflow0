@@ -83,7 +83,7 @@ export const SCENES = [
   {
     id: 'retrofit', name: '老旧站台改造', sub: '60 m · 无屏蔽门原状 · 端部楼梯 · 立柱盲区',
     params: [
-      { k: 'screen', t: 'seg', label: '屏蔽门改造', opts: [['none', '维持无门'], ['half', '半高 1.5 m'], ['full', '全高']], def: 'half' },
+      { k: 'screen', t: 'seg', label: '屏蔽门改造', opts: [['none', '维持无门'], ['rope', '绳索门'], ['half', '半高 1.5 m'], ['full', '全高']], def: 'half' },
       { k: 'guide', t: 'toggle', label: '候车后移线', desc: '非楼梯人流退到 1.5 m 后，端部聚集仍需屏蔽门防护', def: true },
       { k: 'sos', t: 'seg', label: '应急点 SOS+AED', opts: [[0, '仅两端'], [30, '每 30 m'], [15, '每 15 m']], def: 30 },
       { k: 'mirror', t: 'toggle', label: '立柱凸面镜', desc: '补偿老旧立柱造成的监控遮挡', def: true },
@@ -97,7 +97,7 @@ export const SCENES = [
       { k: 'edge', label: '边缘 1 m 内人数', unit: '人', d: 0 },
       { k: 'stair', label: '端部楼梯聚集', unit: '人', d: 0 },
     ],
-    hint: (p) => `${p.screen === 'none' ? '维持无屏蔽门，边缘推落暴露保留' : p.screen === 'half' ? '半高屏蔽门阻隔站台边缘' : '全高屏蔽门形成完整隔离'}；${p.guide ? '候车后移线只引导普通候车人，端部楼梯聚集仍在' : '无后移引导，候车人可贴近边缘'}。`,
+    hint: (p) => `${p.screen === 'none' ? '维持无屏蔽门，边缘推落暴露保留' : p.screen === 'rope' ? '轻质升降绳索门拦住边缘，列车停稳后整体升起' : p.screen === 'half' ? '半高屏蔽门阻隔站台边缘' : '全高屏蔽门形成完整隔离'}；${p.guide ? '候车后移线只引导普通候车人，端部楼梯聚集仍在' : '无后移引导，候车人可贴近边缘'}。`,
     build: (f, p) => new RetrofitSim(f, p),
   },
   {

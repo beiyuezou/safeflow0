@@ -42,6 +42,19 @@ describe("SafeFlow retrofit proposal", () => {
     });
   });
 
+  it("reports a rope gate as a blocked direct push path and names it", () => {
+    expect(crimeWindow({ screen: "rope", guide: false }, { sos: 6 })).toMatchObject({
+      blocked: true,
+      barrier: "绳索门",
+      attack: null,
+      window: 0,
+    });
+    const p = buildProposal(retrofit, "peak", { ...current, screen: "rope" });
+    if (!p) throw new Error("retrofit scene has no proposal plan");
+    expect(p.vetoNow).toBe(false);
+    expect(p.measures.find((m) => m.id === "rope")?.adopted).toBe(true);
+  });
+
   it("compares attack friction and help reach for every staged retrofit", () => {
     const p = buildProposal(retrofit, "peak", current);
     if (!p) throw new Error("retrofit scene has no proposal plan");

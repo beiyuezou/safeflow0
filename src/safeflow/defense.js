@@ -53,7 +53,10 @@ export function blindMap(grid, cams, cols, inside) {
   return { mask, cells, total, pct: total ? Math.round((cells.length / total) * 100) : 0 };
 }
 
-/* 推落暴露：没有屏蔽门，且站在推搡可及的边缘范围内 */
+/* 边缘防护的名称；绳索门落下时与屏蔽门同样计为阻隔（绳索间隙与抗冲击强度未建模，属假设） */
+export const barrierName = (screen) => (screen === 'none' || !screen ? null : screen === 'rope' ? '绳索门' : '屏蔽门');
+
+/* 推落暴露：没有屏蔽门或绳索门，且站在推搡可及的边缘范围内 */
 export function pushExposed(edgeDist, screen) {
   return screen === 'none' && edgeDist < PUSH_REACH;
 }
@@ -80,7 +83,7 @@ export function buildDefense({ grid, screen, sos, cams, cols, mirror, inside, ed
 export function defenseInfo(d, x, z) {
   const q = d.at(x, z);
   return [
-    { label: '推落防护', value: d.screen === 'none' ? (q.exposed ? '无阻隔 · 一推即落轨' : '无屏蔽门 · 离边缘尚远') : '屏蔽门阻隔' },
+    { label: '推落防护', value: d.screen === 'none' ? (q.exposed ? '无阻隔 · 一推即落轨' : '无屏蔽门 · 离边缘尚远') : `${barrierName(d.screen)}阻隔` },
     { label: '监控视线', value: q.blind ? '被立柱遮挡 · 盲区' : '可见' },
     { label: '最近应急点', value: `${q.sosDist.toFixed(0)} m · 约 ${Math.round(reachSeconds(q.sosDist))} s` },
   ];

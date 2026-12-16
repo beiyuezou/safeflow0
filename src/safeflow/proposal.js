@@ -4,7 +4,7 @@
    所有数字都来自模拟推演；造价量级和施工方式是暂定假设，不是报价。 */
 
 import { CHECKLIST, assess } from './standard.js';
-import { PUSH_REACH, WALK_SPEED, reachSeconds } from './defense.js';
+import { PUSH_REACH, WALK_SPEED, barrierName, reachSeconds } from './defense.js';
 
 export const COST_LEVELS = ['低', '中', '高', '很高'];
 
@@ -19,13 +19,14 @@ export const WINDOW_MODEL = {
 const round1 = (v) => Math.round(v * 10) / 10;
 
 /* 下手难度 = 最短推落动作时间；作案窗口 = 求助触达时间 − 动作时间。
-   屏蔽门不把难度写成无穷大，而是明确标记为直接推落路径被物理阻断。 */
+   屏蔽门、绳索门不把难度写成无穷大，而是明确标记为直接推落路径被物理阻断。 */
 export function crimeWindow(params, cmp) {
-  const blocked = params.screen === 'half' || params.screen === 'full';
+  const barrier = barrierName(params.screen);
+  const blocked = !!barrier;
   const attack = blocked ? null : round1(WINDOW_MODEL.pushAction + (params.guide ? WINDOW_MODEL.bufferDepth / WINDOW_MODEL.approachSpeed : 0));
   const response = round1(reachSeconds(Number.isFinite(cmp.sos) ? cmp.sos : 0));
   const window = blocked ? 0 : round1(Math.max(0, response - attack));
-  return { blocked, attack, response, window, blind: cmp.blind || 0, hidden: cmp.hidden || 0 };
+  return { blocked, barrier, attack, response, window, blind: cmp.blind || 0, hidden: cmp.hidden || 0 };
 }
 
 /* 每个场景一份方案定义：对策 → 改哪个参数、针对哪些指标；阶段 → 叠加哪些对策 */
@@ -45,6 +46,9 @@ export const PLANS = {
         status: (p) => (p.sos === 15 ? '当前已采用' : p.sos > 0 ? `当前为每 ${p.sos} m` : ''),
         how: '沿后墙每 15 m 设一处求助呼叫与 AED，取代只在站台两端各一处。',
         why: '让求助和急救设备在几秒内够得着', ref: 'cohen', cost: 1, works: '夜间停运窗口布线安装' },
+      { id: 'rope', tier: '阻隔', name: '轻质升降绳索门', set: { screen: 'rope' }, on: (p) => p.screen === 'rope', keys: ['push', 'edge'],
+        how: '沿站台边缘每 10 m 立一根导轨立柱，中间拉五道钢索；平时落下拦住边缘，列车停稳后整体升起。本模型把落下的绳索视为与屏蔽门同样阻隔推落，绳索间隙与抗冲击强度尚未建模。',
+        why: '目标加固：站台边缘荷载装不了屏蔽门时的轻量替代', ref: 'clarke', cost: 1, works: '夜间分段立柱与布索，荷载低于屏蔽门（仍需核算）' },
       { id: 'half', tier: '阻隔', name: '半高屏蔽门', set: { screen: 'half' }, on: (p) => p.screen === 'half', keys: ['push', 'edge'],
         how: '沿站台边缘加装 1.5 m 半高屏蔽门，车停稳后才开门。',
         why: '目标加固：用物理阻隔直接切断推落', ref: 'clarke', cost: 2, works: '夜间分段安装，需先核算站台边缘荷载' },
@@ -73,8 +77,7 @@ export const PLANS = {
       peak: '最挤的位置在端部楼梯口，要靠分流而不是防护设施解决（尚未建模）。',
     },
     unmodeled: [
-      '升降式绳索或栏杆门：站台边缘荷载不足、装不了屏蔽门时的替代方案',
-      '应急点触发后的声光报警与列车紧急停车联动',
+      '应急点触发后的声光报警与列车紧急停车联动（三维画面里的爆闪灯只是点位标识，不代表已建模的报警效果）',
       '客流稀少时段把候车人集中到监控与应急点最密的站台中段',
       '端部楼梯口分流：第二处楼梯、限流栏、导向标识',
     ],

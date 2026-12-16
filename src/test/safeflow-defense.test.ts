@@ -87,6 +87,21 @@ describe("SafeFlow old-platform retrofit", () => {
     expect(new RetrofitSim("peak", { ...original, screen: "half" }).stats.cmp["push"]).toBe(0);
   });
 
+  it("a lowered rope gate removes push-fall exposure like a screen door", () => {
+    expect(new RetrofitSim("peak", { ...original, screen: "rope" }).stats.cmp["push"]).toBe(0);
+  });
+
+  it("keeps the rope gate down while the train approaches and lifts it only once the train has stopped", () => {
+    const sim = new RetrofitSim("peak", { ...original, screen: "rope" });
+    for (let i = 0; i < 700; i++) sim.step(0.1); // t = 70 s，列车逼近
+    expect(sim.signal()).toMatchObject({ approaching: true, lift: 0 });
+    for (let i = 0; i < 150; i++) sim.step(0.1); // t = 85 s，列车停稳
+    expect(sim.signal()).toMatchObject({ approaching: false, stopped: true, lift: 1 });
+    const none = new RetrofitSim("peak", original);
+    for (let i = 0; i < 850; i++) none.step(0.1);
+    expect(none.signal().lift).toBe(0);
+  });
+
   it("counts people in column blind spots and clears them with mirrors", () => {
     const before = new RetrofitSim("peak", original).stats.cmp;
     const after = new RetrofitSim("peak", { ...original, mirror: true }).stats.cmp;

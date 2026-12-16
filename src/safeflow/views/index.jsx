@@ -56,7 +56,7 @@ export function GroundView({ id, simRef, ui, cam, onPick, pick, refs }) {
       {id === 'wait' && <WaitView ui={ui} />}
       {id === 'board' && <BoardView ui={ui} />}
       {id === 'island' && <IslandView ui={ui} />}
-      {id === 'retrofit' && <RetrofitView ui={ui} />}
+      {id === 'retrofit' && <RetrofitView ui={ui} simRef={simRef} />}
       {id === 'entrance' && <EntranceView ui={ui} simRef={simRef} />}
       {id === 'vertical' && <VerticalView ui={ui} />}
       {id === 'gates' && <GatesView ui={ui} />}

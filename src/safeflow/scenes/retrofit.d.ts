@@ -7,4 +7,5 @@ export default class RetrofitSim {
   constructor(flow: string, params: Record<string, unknown>);
   stats: SceneStats;
   step(delta: number): void;
+  signal(): { approaching: boolean; stopped: boolean; lift: number };
 }

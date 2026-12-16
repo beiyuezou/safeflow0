@@ -11,3 +11,8 @@
 - [x] Compare attack friction, help-reach lower bound and the resulting crime window across the baseline and staged retrofits.
 - [ ] Replace assumed cost and works levels with real figures — waits on quotes or engineering input from the user.
 - [ ] Calibrate the push-action time and response model with expert review or observed data; SOS reach is only a spatial lower bound on intervention, never a guarantee of being stopped.
+
+# 3D detail
+
+- [x] Rope-type lifting gate as a retrofit option (lowered while waiting, lifts once the train has stopped), flashing beacons with call panel and AED box on emergency posts, convex column mirrors with brackets.
+- [ ] Model rope-gate gaps and impact strength, and the alarm/train-stop linkage behind the beacons — both are visual or assumed today; waits on engineering input from the user.
