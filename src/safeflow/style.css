@@ -270,3 +270,98 @@ html,body{margin:0;height:100%;background:#06090e;color:#e9eff7;font-family:-app
 .ckType.code{color:#7dd3fc;background:rgba(56,189,248,.14)}
 .ckType.lit{color:#5eead4;background:rgba(45,212,191,.14)}
 .ckType.guess{color:#fcd34d;background:rgba(245,158,11,.14)}
+
+/* ---------- 改造建议书 ---------- */
+.hPlan{margin-top:8px;width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:9px 11px;border-radius:10px;cursor:pointer;
+  border:1px solid rgba(56,189,248,.5);background:linear-gradient(120deg,rgba(56,189,248,.22),rgba(99,102,241,.22));color:#e3f4ff;font-size:12px;font-weight:600;transition:.16s}
+.hPlan:hover{border-color:#7dd3fc;background:linear-gradient(120deg,rgba(56,189,248,.34),rgba(99,102,241,.34))}
+.hPlan em{font-style:normal;font-weight:400;font-size:10px;color:#a9c6e0}
+.ck.pp{width:min(880px,100%)}
+.ppWait{display:flex;align-items:center;gap:10px;padding:46px 16px 56px;justify-content:center;font-size:12.5px;color:#93a7bd}
+.ppWait i{width:14px;height:14px;border-radius:50%;border:2px solid rgba(56,189,248,.25);border-top-color:#38bdf8;animation:ppSpin .8s linear infinite}
+@keyframes ppSpin{to{transform:rotate(360deg)}}
+.ppBody{padding-top:0}
+.ppHero{padding:14px 16px 16px;margin:0 -16px;border-bottom:1px solid rgba(126,165,205,.12);
+  background:radial-gradient(120% 140% at 0 0,rgba(56,189,248,.13),transparent 60%),radial-gradient(120% 140% at 100% 0,rgba(99,102,241,.14),transparent 60%)}
+.ppLeap{display:flex;align-items:center;justify-content:center;gap:16px}
+.ppG{width:104px;padding:10px 0 8px;border-radius:16px;border:2px solid;display:flex;flex-direction:column;align-items:center;background:rgba(6,9,14,.55)}
+.ppG b{font-size:44px;line-height:1}
+.ppG span{font-size:13px;color:#e9eff7;margin-top:4px;font-variant-numeric:tabular-nums}
+.ppG em{font-style:normal;font-size:10.5px;color:#7d90a6;margin-top:2px}
+.ppArrow{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:70px}
+.ppArrow b{font-size:22px;color:#e9eff7;font-variant-numeric:tabular-nums}
+.ppArrow i{position:relative;width:100%;height:2px;background:linear-gradient(90deg,rgba(126,165,205,.2),#7dd3fc)}
+.ppArrow i::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left-color:#7dd3fc}
+.ppLead{margin:12px 0 0;font-size:12.5px;line-height:1.7;color:#cfdbe9;text-align:center}
+.ppLead span{display:block}
+.ppOk{color:#86efac}.ppBad{color:#fca5a5}
+.ppSec{padding:16px 0 6px;border-bottom:1px solid rgba(126,165,205,.09)}
+.ppSec:last-child{border-bottom:0}
+.ppSec h3{margin:0 0 10px;font-size:13.5px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ppSec h3 small{font-size:10.5px;font-weight:400;color:#6c8098}
+.ppSec h4{margin:14px 0 6px;font-size:11.5px;font-weight:600;color:#93a7bd}
+.ppNone,.ppNote{margin:0 0 10px;font-size:11.5px;line-height:1.6;color:#7d90a6}
+.ppPlan{margin:0 0 10px}
+.ppPlan figcaption{display:flex;justify-content:space-between;font-size:11px;color:#93a7bd;margin-bottom:4px}
+.ppPlan figcaption i{font-style:normal;font-weight:700}
+.ppPlan svg{display:block;width:100%;height:auto;border-radius:8px;border:1px solid rgba(126,165,205,.14)}
+.ppLegend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:10.5px;color:#7d90a6;margin-bottom:10px}
+.ppLegend span{display:flex;align-items:center;gap:4px}
+.ppLegend i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.ppDiag{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:9px}
+.ppDiag li{display:flex;gap:9px;align-items:flex-start}
+.ppDiag li>div{min-width:0}
+.ppDiag b{font-size:12.5px}
+.ppDiag b em{font-style:normal;font-weight:400;font-size:10px;color:#fca5a5;border:1px solid rgba(252,165,165,.4);border-radius:4px;padding:0 4px;margin-left:6px}
+.ppDiag p{margin:2px 0 0;font-size:11.5px;line-height:1.6;color:#93a7bd}
+.ppKpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:10px}
+.ppKpi{padding:10px 11px;border-radius:11px;background:rgba(255,255,255,.035);border:1px solid rgba(126,165,205,.1)}
+.ppKpiHead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;margin-bottom:7px}
+.ppPct{font-size:11px;font-weight:600;color:#93a7bd;white-space:nowrap}
+.ppPct.good{color:#86efac}.ppPct.bad{color:#fca5a5}
+.ppBar{position:relative;height:20px;margin-top:4px;border-radius:5px;background:rgba(255,255,255,.04);overflow:hidden;display:flex;align-items:center}
+.ppBar i{position:absolute;inset:0 auto 0 0;border-radius:5px;min-width:2px}
+.ppBar i.was{background:rgba(239,68,68,.5)}
+.ppBar i.now{background:rgba(56,189,248,.55)}
+.ppBar em{position:relative;font-style:normal;font-size:10.5px;line-height:1;padding-left:7px;color:#e9eff7;white-space:nowrap}
+.ppCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-bottom:10px}
+.ppCard{padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(126,165,205,.1);display:flex;flex-direction:column;gap:7px}
+.ppCard.on{border-color:rgba(34,197,94,.4)}
+.ppCard header{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ppCard header b{font-size:13px}
+.ppCard header em{font-style:normal;font-size:10px;color:#86efac;margin-left:auto}
+.ppTier{font-size:10px;padding:1px 6px;border-radius:5px;color:#7dd3fc;background:rgba(56,189,248,.14)}
+.ppCard p{margin:0;font-size:11.5px;line-height:1.6;color:#93a7bd}
+.ppCard ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.ppCard li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:baseline;font-size:11.5px}
+.ppCard li i{font-style:normal;color:#cfdbe9;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ppCard li.ppSide{color:#fcd34d;grid-template-columns:minmax(0,1fr) auto}
+.ppCard li.ppSide p{grid-column:1/-1;font-size:10.5px;color:#b8a56a}
+.ppCard footer{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:10.5px;color:#7d90a6;margin-top:auto}
+.ppCard footer b{color:#cfdbe9}
+.ppWhy{font-size:10.5px;color:#5c7186}
+.ppSteps{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.ppStep{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(126,165,205,.1)}
+.ppStep.rec{border-color:rgba(56,189,248,.55);background:rgba(56,189,248,.07)}
+.ppStepHead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-size:12.5px}
+.ppStepHead span{font-size:10.5px;color:#7d90a6;flex-basis:100%}
+.ppRec,.ppCur{font-style:normal;font-size:10px;border-radius:5px;padding:1px 6px}
+.ppRec{color:#06090e;background:#7dd3fc}
+.ppCur{color:#86efac;border:1px solid rgba(34,197,94,.45)}
+.ppScore{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;margin-top:7px;background:none}
+.ppScore i{height:8px;border-radius:4px;min-width:4px;transition:width .5s ease}
+.ppScore em{font-style:normal;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.ppScore small{font-size:10.5px;color:#7d90a6}
+.ppStepFoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:7px;font-size:10.5px;color:#7d90a6}
+.ppStepFoot button{border:1px solid rgba(56,189,248,.4);background:rgba(56,189,248,.14);color:#a9ecff;font-size:11px;padding:5px 11px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.ppStepFoot button:hover{background:rgba(56,189,248,.28)}
+.ppStepFoot button:disabled{opacity:.5;cursor:default;background:transparent}
+.ppIdeas{margin:0 0 10px;padding-left:18px;font-size:11.5px;line-height:1.75;color:#93a7bd}
+.ppFine p{margin:0 0 6px;font-size:11px;line-height:1.65;color:#7d90a6}
+.ppFine ol{margin:6px 0 10px;padding-left:18px;font-size:11px;line-height:1.7;color:#7d90a6}
+@media (max-width:520px){.ppLeap{gap:8px}.ppG{width:88px}.ppG b{font-size:36px}.ppArrow{min-width:48px}}
+@media (prefers-reduced-motion:no-preference){
+  .ppBody>section{animation:ppIn .45s ease both}
+  .ppBody>section:nth-child(2){animation-delay:.06s}.ppBody>section:nth-child(3){animation-delay:.12s}.ppBody>section:nth-child(n+4){animation-delay:.18s}
+  @keyframes ppIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}

@@ -5,6 +5,8 @@ import { SCENES } from './scenes/index.js';
 import { riskScore } from './engine.js';
 import { assess } from './standard.js';
 import { Checklist, GRADE_COLOR } from './Checklist.jsx';
+import { Proposal } from './ProposalPanel.jsx';
+import { PLANS } from './proposal.js';
 
 const GROUPS = [
   { g: '站台', ids: ['wait', 'board', 'island', 'retrofit'] },
@@ -80,6 +82,7 @@ export default function App() {
   const [scrub, setScrub] = useState(null);
   const [paused, setPaused] = useState(false);
   const [check, setCheck] = useState(false);
+  const [proposal, setProposal] = useState(false);
   const simRef = useRef(null);
   const baseRef = useRef(null);
   const pausedRef = useRef(false);
@@ -104,6 +107,7 @@ export default function App() {
     location.hash = sceneId;
     setDrawer(false);
     setPick(null);
+    setProposal(false);
     setVer((v) => v + 1);
   }, [sceneId]);
 
@@ -159,7 +163,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const esc = (e) => { if (e.key === 'Escape') { setCheck(false); setCmp(false); setDrawer(false); setPick(null); } };
+    const esc = (e) => { if (e.key === 'Escape') { setCheck(false); setProposal(false); setCmp(false); setDrawer(false); setPick(null); } };
     window.addEventListener('keydown', esc);
     return () => window.removeEventListener('keydown', esc);
   }, []);
@@ -416,6 +420,10 @@ export default function App() {
           <span>空间安全检查表 · {audit.score} 分</span>
           <em>{audit.items.length} 项</em>
         </button>
+        {PLANS[sceneId] && <button className="hPlan" onClick={() => setProposal(true)}>
+          <span>生成智能改造建议书</span>
+          <em>诊断 · 对策 · 提升幅度</em>
+        </button>}
         <div className="hPick">点有人的格子，看它为什么危险</div>
         {sim && sim.defense && <div className="hLegend">
           <span><i style={{ background: '#8b5cf6' }} />监控盲区</span>
@@ -570,6 +578,7 @@ export default function App() {
       </div>
 
       {check && <Checklist scene={def} now={audit} base={baseAudit} onClose={() => setCheck(false)} />}
+      {proposal && PLANS[sceneId] && <Proposal scene={def} flow={flow} params={params} onApply={(p) => setParams({ ...params, ...p })} onClose={() => setProposal(false)} />}
     </div>
   );
 }
