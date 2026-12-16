@@ -1,23 +1,25 @@
 import { createFileRoute } from "@tanstack/react-router";
+import SafeFlowApp from "../safeflow/app.jsx";
+import "../safeflow/style.css";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const description =
+  "地铁站三维空间风险沙盘：模拟九个场景的客流密度、最高风险格与改进前后对比。";
+
 export const Route = createFileRoute("/")({
+  ssr: false,
+  head: () => ({
+    meta: [
+      { title: "SafeFlow · 地铁站 3D 空间风险模拟器" },
+      { name: "description", content: description },
+      { property: "og:title", content: "SafeFlow · 地铁站 3D 空间风险模拟器" },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  return <SafeFlowApp />;
 }
