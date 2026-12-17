@@ -79,14 +79,14 @@ const TRAIN = { wait: 1, board: 1, island: 1, retrofit: 1 };
    embedded 时不读写地址栏 #、不改页面标题与语言标记。 */
 export default function App({
   embedded = false, scene, flow: flowProp, params: paramsProp, lang: langProp, view,
-  showBrand = !embedded, showScenes = true, onReport, onSceneChange, className, style,
+  showBrand = !embedded, showScenes = true, onReport, onSceneChange, onSpacePick, riskPins = [], className, style,
 } = {}) {
   const [sceneId, setSceneId] = useState(() => (isScene(scene) ? scene : embedded ? 'wait' : readHash()));
   const [flow, setFlow] = useState(FLOWS.includes(flowProp) ? flowProp : 'peak');
   const [stored, setStored] = useState(() => { const d = SCENES.find((s) => s.id === sceneId); return { id: sceneId, p: { ...defaultsOf(d), ...known(d, paramsProp) } }; });
   const [mode, setMode] = useState(MODES.some((m) => m[0] === view) ? view : 'orbit');
   const over = useRef(paramsProp); over.current = paramsProp;
-  const cb = useRef({}); cb.current = { onReport, onSceneChange };
+  const cb = useRef({}); cb.current = { onReport, onSceneChange, onSpacePick };
   const sent = useRef('');
   const [ver, setVer] = useState(0);
   const [drawer, setDrawer] = useState(false);
@@ -257,6 +257,7 @@ export default function App({
     if (!s || !s.grid) return;
     const g = s.grid;
     if (x < g.ox || x > g.ox + g.nx || z < g.oz || z > g.oz + g.nz) return;
+    if (cb.current.onSpacePick) { cb.current.onSpacePick({ scene: simFor.current, x, z }); return; }
     setPick({ x, z });
   }, []);
 
@@ -387,7 +388,7 @@ export default function App({
           <Canvas camera={{ position: [30, 20, 34], fov: 46, near: 0.1, far: 4000 }} dpr={[1, 2]}>
             <color attach="background" args={['#080c12']} />
             <fog attach="fog" args={['#080c12', 260, 900]} />
-            <GroundView id={sceneId} simRef={simRef} ui={{ ...params, mode, flash }} cam={camRef.current} onPick={onPick} pick={pickInfo} refs={refs} />
+            <GroundView id={sceneId} simRef={simRef} ui={{ ...params, mode, flash }} cam={camRef.current} onPick={onPick} pick={pickInfo} refs={refs} riskPins={riskPins} />
           </Canvas>
         )}
       </div>

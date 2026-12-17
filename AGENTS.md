@@ -46,3 +46,5 @@ use the editor.
 - Scope every rule in `style.css` under `.safeflow`, use `@container safeflow` instead of viewport-width media queries, and never use `position: fixed` or viewport units; page-level rules belong in `standalone.css`. Embedded mode must not touch the URL hash, document title or `<html lang>`. `safeflow-embed.test.ts` enforces the stylesheet part.
 - Host-facing data goes through `report.js` (`stationReport`/`liveReport`): plain JSON, bilingual labels, always flagged `simulated` with its `sampling` basis, so a host cannot mistake simulation output for measured or live warnings.
 - Keep the independent macro demonstration in `src/macro`, outside the copyable SafeFlow module; use fictional nodes and `report.js` cycle sampling for returned comparisons, so it never masquerades as ATLAS integration or real dispatch.
+
+- Keep Cloud community reporting in `src/community`, passing only optional pick callbacks and marker data into SafeFlow; the copyable module must remain Cloud-independent and community severity must never enter simulation scoring.

@@ -36,7 +36,7 @@ function SceneReady() {
 }
 
 /* ================= 分发 ================= */
-export function GroundView({ id, simRef, ui, cam, onPick, pick, refs }) {
+export function GroundView({ id, simRef, ui, cam, onPick, pick, refs, riskPins = [] }) {
   const base = CAMCFG[id] || CAMCFG.wait;
   const mul = ui.rMul || 1;
   const cfg = mul === 1 ? base : { ...base, r: (base.r || 40) * mul, phi: Math.max(0.3, (base.phi || 0.72) * 0.92), topH: (base.topH || 40) * 1.7 };
@@ -71,6 +71,10 @@ export function GroundView({ id, simRef, ui, cam, onPick, pick, refs }) {
         <ringGeometry args={[0.34, 0.46, 24]} />
         <meshBasicMaterial color="#ffd166" side={THREE.DoubleSide} toneMapped={false} transparent opacity={0.95} />
       </mesh>}
+      {riskPins.map(p => <group key={p.id} position={[p.x, (cellY ? cellY(p.x, p.z) : 0), p.z]}>
+        <mesh position={[0, 0.9, 0]}><cylinderGeometry args={[0.06, 0.06, 1.8, 8]} /><meshBasicMaterial color="#f9b64b" toneMapped={false} /></mesh>
+        <mesh position={[0, 1.9, 0]}><octahedronGeometry args={[0.3]} /><meshBasicMaterial color={p.severity >= 3 ? '#ff675b' : '#f9b64b'} toneMapped={false} /></mesh>
+      </group>)}
       <Crowd simRef={simRef} />
       <RiskRing simRef={simRef} cellY={cellY} />
     </>

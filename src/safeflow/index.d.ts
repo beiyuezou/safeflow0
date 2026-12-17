@@ -17,6 +17,10 @@ export interface SafeFlowTwinProps {
   /** Called whenever the live assessment changes (at most about three times a second). */
   onReport?: (report: StationReport) => void;
   onSceneChange?: (scene: string) => void;
+  /** Optional host-owned community markers; never used in simulation scores. */
+  riskPins?: Array<{ id: string; x: number; z: number; severity: number }>;
+  /** Called on a valid ground click instead of the simulation detail picker when provided. */
+  onSpacePick?: (point: { scene: string; x: number; z: number }) => void;
   className?: string;
   style?: CSSProperties;
 }

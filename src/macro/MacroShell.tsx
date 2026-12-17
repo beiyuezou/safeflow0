@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, useEffect } from 'react';
+import { useMemo, useRef, useState, useEffect, Suspense, Component } from 'react';
 import { TransformWrapper, TransformComponent } from 'react-zoom-pan-pinch';
 import SafeFlowApp from '../safeflow/app.jsx';
 import { t, useLang, setLang } from '../safeflow/i18n.js';
@@ -6,9 +6,25 @@ import type { StationReport } from '../safeflow/report.js';
 import { NODES, baseline, comparison } from './model';
 import type { NodeId } from './model';
 import './macro.css';
+import RiskPanel from '../community/RiskPanel';
+import { PublicReportObserver } from '../community/queries';
+import '../community/community.css';
 
+class ReportBoundary extends Component<{children: React.ReactNode; onClose: () => void; silent?: boolean}, {failed: boolean}> {
+ override state = {failed:false};
+ static getDerivedStateFromError() { return {failed:true}; }
+ override render() { return this.state.failed ? this.props.silent ? null : <section className="community-panel" role="alert"><p>{t('反馈暂时无法加载，请关闭后重试。')}</p><button onClick={this.props.onClose}>{t('关闭反馈')}</button></section> : this.props.children; }
+}
 export default function MacroShell() {
   const lang = useLang();
+  const [riskOpen, setRiskOpen] = useState(false);
+  const [picking, setPicking] = useState(false);
+  const [riskScene, setRiskScene] = useState('wait');
+  const [point, setPoint] = useState<{x:number;z:number}|null>(null);
+  const [pins, setPins] = useState<Array<{id:string;x:number;z:number;severity:number}>>([]);
+  const riskEntry = useRef<HTMLButtonElement>(null);
+  function closeRisk() { setRiskOpen(false); setPicking(false); riskEntry.current?.focus(); }
+
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState<NodeId>('A');
   const [active, setActive] = useState<NodeId | null>(null);
@@ -42,11 +58,15 @@ export default function MacroShell() {
     <header className="macro-toolbar">
       <button ref={entry} onClick={overview} aria-expanded={open}>{t('宏观调度下钻')} <span aria-hidden="true">↗</span></button>
       <span>{active ? t(NODES.find(n => n.id === active)!.name) : 'SafeFlow'} · {t('独立模拟演示')}</span>
+      <button ref={riskEntry} onClick={() => { setOpen(false); setRiskOpen(true); }}>{t('空间风险反馈')}</button>
       {active && <button onClick={overview}>{t('返回总览并对比')}</button>}
     </header>
-    <div className="macro-twin" inert={open} aria-hidden={open}>
-      <SafeFlowApp key={run} {...(active ? { scene: NODES.find(n => n.id === active)!.scene, flow: results[active]?.flow ?? 'peak', params: results[active]?.params ?? originals[active].params } : {})} onReport={report => { latest.current = report; }} />
+    <div className="macro-twin" inert={open || riskOpen} aria-hidden={open || riskOpen}>
+      <SafeFlowApp key={run} {...(active ? { scene: NODES.find(n => n.id === active)!.scene, flow: results[active]?.flow ?? 'peak', params: results[active]?.params ?? originals[active].params } : {})} onSceneChange={id => { setRiskScene(id); setPoint(null); setPins([]); }} riskPins={pins} {...(picking ? { onSpacePick: (p: {scene:string;x:number;z:number}) => { setRiskScene(p.scene); setPoint({x:p.x,z:p.z}); setPicking(false); setRiskOpen(true); } } : {})} onReport={report => { latest.current = report; }} />
     </div>
+    {picking && <div className="community-pick-hint">{t('点击场景地面选择位置；分屏模式请先返回单屏。')}<button onClick={closeRisk}>{t('取消标注')}</button></div>}
+    <ReportBoundary key={riskScene} silent onClose={closeRisk}><Suspense fallback={null}><PublicReportObserver scene={riskScene} onPins={setPins} /></Suspense></ReportBoundary>
+    {(riskOpen || picking) && <div hidden={!riskOpen}><ReportBoundary onClose={closeRisk}><Suspense fallback={<section className="community-panel"><p>{t('正在加载反馈')}</p><button onClick={closeRisk}>{t('关闭反馈')}</button></section>}><RiskPanel key={riskScene} scene={riskScene} point={point} onPick={() => { setRiskOpen(false); setPicking(true); }} onClose={closeRisk} /></Suspense></ReportBoundary></div>}
     {open && <section className="macro-panel" role="dialog" aria-modal="true" aria-labelledby="macro-title" onKeyDown={event => {
       if (event.key === 'Escape') { event.stopPropagation(); dismiss(); }
       if (event.key === 'Tab') {

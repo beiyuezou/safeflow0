@@ -35,3 +35,10 @@
 - [x] Add a bilingual entry and schematic station overview, clearly marked fictional/simulated and independent of ATLAS.
 - [x] Drill into existing station scenes and bring a simulated comparison back to the overview.
 - [x] Verify zoom, scene selection, comparison and both languages at desktop and narrow widths (1280 and 638 px); 59 tests passed.
+
+# Community spatial risk reports
+
+- [x] Enable Cloud and create moderated public-read/pending-submit reports with bounded fields and submission throttling.
+- [x] Add bilingual 3D pick, location/time/severity form, consent and public list outside the copyable module.
+- [x] Verified 3D pick, pending cloud submission, blocked self-publication/editing, bilingual narrow panel, two-visitor live publication, panel-closed marker updates, preserved drafts, and React 18/R3F 8 pick callback. All 86 tests passed.
+- [x] Owner confirmed review before publication.
