@@ -48,7 +48,7 @@ export function GroundView({ id, simRef, ui, cam, onPick, pick, refs, riskPins =
   return (
     <>
       <SceneReady />
-      <CamRig mode={ui.mode} cfg={cfg} cam={cam} />
+      <CamRig mode={ui.mode} cfg={cfg} cam={cam} groundY={cellY} />
       <ambientLight intensity={0.72} />
       <hemisphereLight args={['#cfe0f5', '#0e151d', 0.75]} />
       <directionalLight position={[22, 34, 24]} intensity={1.45} color="#f4f8ff" />

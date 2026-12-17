@@ -46,3 +46,50 @@ describe('First-person WASD relative to the camera', () => {
     }
   }
 });
+describe('First-person start point and ground height', () => {
+  const box = { y: 1.62, x0: -50, x1: 50, z0: -50, z1: 50 };
+  const walk = (key: string, seconds: number) => act(() => {
+    window.dispatchEvent(new KeyboardEvent('keydown', { key }));
+    frame.run(null, seconds);
+    window.dispatchEvent(new KeyboardEvent('keyup', { key }));
+  });
+
+  it('moves to the new scene start point and walking range when the scene changes', () => {
+    const cam = { theta: 0, phi: 0.72, r: 40 };
+    const first = { target: [0, 1, 0], fp: { ...box, sx: -30, sz: 3 } };
+    const second = { target: [0, 1, 0], fp: { ...box, sx: -7, sz: 0, x0: -8, x1: 8, z0: -1, z1: 1 } };
+    const view = render(<CamRig mode="first" cam={cam} cfg={first} />);
+    act(() => frame.run(null, 0));
+    expect(scene.camera.position.toArray()).toEqual([-30, 1.62, 3]);
+    view.rerender(<CamRig mode="first" cam={cam} cfg={second} />);
+    act(() => frame.run(null, 0));
+    expect(scene.camera.position.toArray()).toEqual([-7, 1.62, 0]);
+    // Faces the scene centre (+X from the start point) and stays inside the new range.
+    walk('w', 10);
+    expect(scene.camera.position.x).toBeCloseTo(8);
+    expect(Math.abs(scene.camera.position.z)).toBeLessThanOrEqual(1);
+  });
+
+  it('faces the scene centre again when the shared camera object is replaced', () => {
+    const cfg = { target: [0, 1, 0], fp: { ...box, sx: -10, sz: 0 } };
+    const view = render(<CamRig mode="first" cam={{ theta: 0, phi: 0.72, r: 40 }} cfg={cfg} />);
+    act(() => frame.run(null, 0));
+    view.rerender(<CamRig mode="first" cam={{ theta: 1.3, phi: 0.72, r: 40 }} cfg={cfg} />);
+    act(() => frame.run(null, 0));
+    const dir = scene.camera.getWorldDirection(new Vector3()).setY(0).normalize();
+    expect(dir.x).toBeCloseTo(1);
+    expect(dir.z).toBeCloseTo(0);
+  });
+
+  it('keeps eye height above the ground on slopes', () => {
+    const cfg = { target: [10, 0, 0], fp: { ...box, sx: 0, sz: 0 } };
+    const groundY = (x: number) => Math.max(0, x) * 0.5;
+    render(<CamRig mode="first" cam={{ theta: 0, phi: 0.72, r: 40 }} cfg={cfg} groundY={groundY} />);
+    act(() => frame.run(null, 0));
+    expect(scene.camera.position.y).toBeCloseTo(1.62);
+    walk('w', 1);
+    act(() => frame.run(null, 1));
+    expect(scene.camera.position.x).toBeCloseTo(4);
+    expect(scene.camera.position.y).toBeCloseTo(4 * 0.5 + 1.62);
+  });
+});
