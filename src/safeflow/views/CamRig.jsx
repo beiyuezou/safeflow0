@@ -65,8 +65,9 @@ export function CamRig({ mode, cfg, cam }) {
       const yaw = cs().theta + Math.PI;
       const fwd = (k.w ? 1 : 0) - (k.s ? 1 : 0);
       const side = (k.d ? 1 : 0) - (k.a ? 1 : 0);
-      fp.current.x = clamp(fp.current.x + (Math.sin(yaw) * fwd + Math.cos(yaw) * side) * sp * dt, b.x0, b.x1);
-      fp.current.z = clamp(fp.current.z + (Math.cos(yaw) * fwd - Math.sin(yaw) * side) * sp * dt, b.z0, b.z1);
+      // 右向量 = 前向量 × 世界上向量；A 左移，D 右移。
+      fp.current.x = clamp(fp.current.x + (Math.sin(yaw) * fwd - Math.cos(yaw) * side) * sp * dt, b.x0, b.x1);
+      fp.current.z = clamp(fp.current.z + (Math.cos(yaw) * fwd + Math.sin(yaw) * side) * sp * dt, b.z0, b.z1);
       camera.position.set(fp.current.x, b.y + (b.dy || 0), fp.current.z);
       camera.lookAt(fp.current.x + Math.sin(yaw) * 6, b.y + (b.dy || 0) - 0.15, fp.current.z + Math.cos(yaw) * 6);
       return;
