@@ -197,11 +197,6 @@ SOFTWARE.
 
 ---
 
-## Demo video / 路演视频
-
-Watch the SafeFlow demo: a 1-minute-56-second introduction with English narration and subtitles, showing spatial risks, preventive interventions, and simulated comparisons.
-
-观看 SafeFlow 路演视频：1 分 56 秒，英文旁白与字幕，动态展示空间风险、预防改造与模拟对比。
-
+## Demo video
 [**Watch on YouTube / 在 YouTube 观看 →**](https://youtu.be/AqBExqM34Po)
 
