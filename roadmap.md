@@ -47,5 +47,5 @@
 
 - [x] Generate a short soundtrack preview and 107-second English narration.
 - [x] Owner approved the gentle soundtrack; music must not overpower narration or change speech content.
-- [ ] Prepare real SafeFlow animation shots and English narration.
+- [x] Prepare real moving SafeFlow scenes and English narration; film has 39 timed subtitle cues.
 - [ ] Render and verify the approved 100–120 second film with clear narration and low, ducked music.
