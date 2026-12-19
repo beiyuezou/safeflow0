@@ -42,3 +42,10 @@
 - [x] Add bilingual 3D pick, location/time/severity form, consent and public list outside the copyable module.
 - [x] Verified 3D pick, pending cloud submission, blocked self-publication/editing, bilingual narrow panel, two-visitor live publication, panel-closed marker updates, preserved drafts, and React 18/R3F 8 pick callback. All 86 tests passed.
 - [x] Owner confirmed review before publication.
+
+# Roadshow video
+
+- [x] Generate a short soundtrack preview and 107-second English narration.
+- [ ] Confirm the soundtrack — waits on the user’s audition choice.
+- [ ] Prepare real SafeFlow animation shots and English narration.
+- [ ] Render and verify the approved 100–120 second film — waits on soundtrack choice.
