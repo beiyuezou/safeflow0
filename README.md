@@ -9,6 +9,8 @@
 
 [**Explore the live demo / 体验在线演示 →**](https://safeflow0.lovable.app)
 
+[**Watch the demo video / 观看路演视频 →**](https://youtu.be/AqBExqM34Po)
+
 [English](#english) · [中文](#中文) · [Development / 本地开发](#development--本地开发)
 
 ---
@@ -192,4 +194,14 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+## Demo video / 路演视频
+
+Watch the SafeFlow demo: a 1-minute-56-second introduction with English narration and subtitles, showing spatial risks, preventive interventions, and simulated comparisons.
+
+观看 SafeFlow 路演视频：1 分 56 秒，英文旁白与字幕，动态展示空间风险、预防改造与模拟对比。
+
+[**Watch on YouTube / 在 YouTube 观看 →**](https://youtu.be/AqBExqM34Po)
 
