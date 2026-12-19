@@ -46,6 +46,6 @@
 # Roadshow video
 
 - [x] Generate a short soundtrack preview and 107-second English narration.
-- [ ] Confirm the soundtrack — waits on the user’s audition choice.
+- [x] Owner approved the gentle soundtrack; music must not overpower narration or change speech content.
 - [ ] Prepare real SafeFlow animation shots and English narration.
-- [ ] Render and verify the approved 100–120 second film — waits on soundtrack choice.
+- [ ] Render and verify the approved 100–120 second film with clear narration and low, ducked music.
