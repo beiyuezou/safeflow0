@@ -9,6 +9,7 @@ import './macro.css';
 import RiskPanel from '../community/RiskPanel';
 import { PublicReportObserver } from '../community/queries';
 import '../community/community.css';
+import PartnersPanel from '../partners/PartnersPanel';
 
 class ReportBoundary extends Component<{children: React.ReactNode; onClose: () => void; silent?: boolean}, {failed: boolean}> {
  override state = {failed:false};
@@ -23,6 +24,9 @@ export default function MacroShell() {
   const [point, setPoint] = useState<{x:number;z:number}|null>(null);
   const [pins, setPins] = useState<Array<{id:string;x:number;z:number;severity:number}>>([]);
   const riskEntry = useRef<HTMLButtonElement>(null);
+  const [partners, setPartners] = useState<{ report: StationReport | null } | null>(null);
+  const partnersEntry = useRef<HTMLButtonElement>(null);
+  function closePartners() { setPartners(null); partnersEntry.current?.focus(); }
   function closeRisk() { setRiskOpen(false); setPicking(false); riskEntry.current?.focus(); }
 
   const [open, setOpen] = useState(false);
@@ -45,6 +49,7 @@ export default function MacroShell() {
       if (report) setResults(prev => ({ ...prev, [active]: report }));
       setSelected(active);
     }
+    setPartners(null);
     setOpen(true);
   }
   function drill() {
@@ -58,15 +63,17 @@ export default function MacroShell() {
     <header className="macro-toolbar">
       <button ref={entry} onClick={overview} aria-expanded={open}>{t('宏观调度下钻')} <span aria-hidden="true">↗</span></button>
       <span>{active ? t(NODES.find(n => n.id === active)!.name) : 'SafeFlow'} · {t('独立模拟演示')}</span>
-      <button ref={riskEntry} onClick={() => { setOpen(false); setRiskOpen(true); }}>{t('空间风险反馈')}</button>
+      <button ref={riskEntry} onClick={() => { setOpen(false); setPartners(null); setRiskOpen(true); }}>{t('空间风险反馈')}</button>
+      <button ref={partnersEntry} onClick={() => { setOpen(false); setRiskOpen(false); setPicking(false); setPartners({ report: latest.current }); }}>{t('AI 与智能体')}</button>
       {active && <button onClick={overview}>{t('返回总览并对比')}</button>}
     </header>
-    <div className="macro-twin" inert={open || riskOpen} aria-hidden={open || riskOpen}>
+    <div className="macro-twin" inert={open || riskOpen || !!partners} aria-hidden={open || riskOpen || !!partners}>
       <SafeFlowApp key={run} {...(active ? { scene: NODES.find(n => n.id === active)!.scene, flow: results[active]?.flow ?? 'peak', params: results[active]?.params ?? originals[active].params } : {})} onSceneChange={id => { setRiskScene(id); setPoint(null); setPins([]); }} riskPins={pins} {...(picking ? { onSpacePick: (p: {scene:string;x:number;z:number}) => { setRiskScene(p.scene); setPoint({x:p.x,z:p.z}); setPicking(false); setRiskOpen(true); } } : {})} onReport={report => { latest.current = report; }} />
     </div>
     {picking && <div className="community-pick-hint">{t('点击场景地面选择位置；分屏模式请先返回单屏。')}<button onClick={closeRisk}>{t('取消标注')}</button></div>}
     <ReportBoundary key={riskScene} silent onClose={closeRisk}><Suspense fallback={null}><PublicReportObserver scene={riskScene} onPins={setPins} /></Suspense></ReportBoundary>
     {(riskOpen || picking) && <div hidden={!riskOpen}><ReportBoundary onClose={closeRisk}><Suspense fallback={<section className="community-panel"><p>{t('正在加载反馈')}</p><button onClick={closeRisk}>{t('关闭反馈')}</button></section>}><RiskPanel key={riskScene} scene={riskScene} point={point} onPick={() => { setRiskOpen(false); setPicking(true); }} onClose={closeRisk} /></Suspense></ReportBoundary></div>}
+    {partners && <PartnersPanel report={partners.report} onClose={closePartners} />}
     {open && <section className="macro-panel" role="dialog" aria-modal="true" aria-labelledby="macro-title" onKeyDown={event => {
       if (event.key === 'Escape') { event.stopPropagation(); dismiss(); }
       if (event.key === 'Tab') {

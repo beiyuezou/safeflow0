@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as EmbedRouteImport } from './routes/embed'
+import { Route as ApiPublicSafeflowReportRouteImport } from './routes/api/public/safeflow/report'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +23,40 @@ const EmbedRoute = EmbedRouteImport.update({
   path: '/embed',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicSafeflowReportRoute = ApiPublicSafeflowReportRouteImport.update({
+  id: '/api/public/safeflow/report',
+  path: '/api/public/safeflow/report',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/embed': typeof EmbedRoute
+  '/api/public/safeflow/report': typeof ApiPublicSafeflowReportRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/embed': typeof EmbedRoute
+  '/api/public/safeflow/report': typeof ApiPublicSafeflowReportRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/embed': typeof EmbedRoute
+  '/api/public/safeflow/report': typeof ApiPublicSafeflowReportRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/embed'
+  fullPaths: '/' | '/embed' | '/api/public/safeflow/report'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/embed'
-  id: '__root__' | '/' | '/embed'
+  to: '/' | '/embed' | '/api/public/safeflow/report'
+  id: '__root__' | '/' | '/embed' | '/api/public/safeflow/report'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   EmbedRoute: typeof EmbedRoute
+  ApiPublicSafeflowReportRoute: typeof ApiPublicSafeflowReportRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +75,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EmbedRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/safeflow/report': {
+      id: '/api/public/safeflow/report'
+      path: '/api/public/safeflow/report'
+      fullPath: '/api/public/safeflow/report'
+      preLoaderRoute: typeof ApiPublicSafeflowReportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   EmbedRoute: EmbedRoute,
+  ApiPublicSafeflowReportRoute: ApiPublicSafeflowReportRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
