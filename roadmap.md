@@ -49,3 +49,12 @@
 - [x] Owner approved the gentle soundtrack; music must not overpower narration or change speech content.
 - [x] Prepare real moving SafeFlow scenes and English narration; film has 39 timed subtitle cues.
 - [x] Render and verify the 116-second 1080p film with clear narration, ducked gentle music, synchronized captions, moving 3D shots and unobstructed community consent text.
+
+# Partner integrations
+
+- [x] Add bilingual AI/agents panel, Nebius server review, simulated public tool and Fetch.ai chat-protocol agent source.
+- [x] Add Luxor SDK batch-audit runner; never display local runs as sandbox evidence.
+- [ ] Run Nebius with the owner's key and verify Token Factory usage — waits on owner setup.
+- [ ] Register the externally hosted Fetch.ai agent, provide ASI:One link and connect user counter — waits on owner account and hosting.
+- [ ] Execute Luxor batch audit and publish real session evidence — waits on owner workspace key.
+- [x] Verified the English panel, actual tool query, missing-key message and 605 px layout in the browser; all 95 tests passed.

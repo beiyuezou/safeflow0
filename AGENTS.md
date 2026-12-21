@@ -48,3 +48,5 @@ use the editor.
 - Keep the independent macro demonstration in `src/macro`, outside the copyable SafeFlow module; use fictional nodes and `report.js` cycle sampling for returned comparisons, so it never masquerades as ATLAS integration or real dispatch.
 
 - Keep Cloud community reporting in `src/community`, passing only optional pick callbacks and marker data into SafeFlow; the copyable module must remain Cloud-independent and community severity must never enter simulation scoring.
+- Keep partner integrations in `src/partners` and server calls in `src/lib`; never add provider dependencies to the copyable SafeFlow module, so ATLAS embedding stays independent.
+- Run the Luxor SDK from the developer-side script (not Workers); display only SDK-returned session evidence, because its Node runtime is not the published app runtime.
