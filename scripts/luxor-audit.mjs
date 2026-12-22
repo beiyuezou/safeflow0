@@ -15,7 +15,7 @@ if (!process.env.LUXOR_API_KEY && !process.env.LUXOR_AUTH_TOKEN) {
 const bundle = '/tmp/safeflow-audit.bundle.mjs';
 execFileSync('bun', ['build', 'scripts/sandbox-audit.mjs', '--target=node', '--outfile', bundle], { stdio: 'inherit' });
 
-const guestPath = '/tmp/safeflow-audit.mjs';
+const guestPath = '/home/tenki/safeflow-audit.mjs';
 const command = `node ${guestPath}`;
 const setup = 'command -v node >/dev/null 2>&1 || { curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash - >/dev/null 2>&1 && sudo apt-get install -y nodejs >/dev/null 2>&1; }';
 

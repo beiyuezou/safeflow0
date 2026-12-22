@@ -1,1 +1,176 @@
-{ "status": "pending" }
+{
+  "status": "done",
+  "provider": "Luxor Sandbox",
+  "sdk": "@luxorai/sandbox",
+  "sessionId": "01a29d62-ee36-778c-9e5d-cf11b84aea39",
+  "startedAt": "2026-12-22T10:53:55.479Z",
+  "bootMs": 1344,
+  "durationMs": 3967,
+  "command": "node /home/tenki/safeflow-audit.mjs",
+  "exitCode": 0,
+  "log": [
+    "guest: Linux 6.18.67 · node v24.22.3",
+    "wait       baseline E  12  ->  default D  46",
+    "board      baseline E  22  ->  default B  73",
+    "island     baseline E  16  ->  default E  37",
+    "retrofit   baseline E  16  ->  default C  68",
+    "entrance   baseline E   3  ->  default C  63",
+    "vertical   baseline C  56  ->  default B  75",
+    "gates      baseline E  25  ->  default C  56",
+    "corridor   baseline E  25  ->  default B  75",
+    "tunnel     baseline E  13  ->  default B  75",
+    "carinside  baseline E   7  ->  default E  25"
+  ],
+  "results": [
+    {
+      "scene": "wait",
+      "name": {
+        "zh": "站台等车",
+        "en": "Platform waiting"
+      },
+      "baseline": {
+        "grade": "E",
+        "score": 12
+      },
+      "current": {
+        "grade": "D",
+        "score": 46
+      }
+    },
+    {
+      "scene": "board",
+      "name": {
+        "zh": "上下车",
+        "en": "Boarding & alighting"
+      },
+      "baseline": {
+        "grade": "E",
+        "score": 22
+      },
+      "current": {
+        "grade": "B",
+        "score": 73
+      }
+    },
+    {
+      "scene": "island",
+      "name": {
+        "zh": "岛式站台",
+        "en": "Island platform"
+      },
+      "baseline": {
+        "grade": "E",
+        "score": 16
+      },
+      "current": {
+        "grade": "E",
+        "score": 37
+      }
+    },
+    {
+      "scene": "retrofit",
+      "name": {
+        "zh": "老旧站台改造",
+        "en": "Old platform retrofit"
+      },
+      "baseline": {
+        "grade": "E",
+        "score": 16
+      },
+      "current": {
+        "grade": "C",
+        "score": 68
+      }
+    },
+    {
+      "scene": "entrance",
+      "name": {
+        "zh": "出入口",
+        "en": "Station entrance"
+      },
+      "baseline": {
+        "grade": "E",
+        "score": 3
+      },
+      "current": {
+        "grade": "C",
+        "score": 63
+      }
+    },
+    {
+      "scene": "vertical",
+      "name": {
+        "zh": "垂直交通",
+        "en": "Escalators & stairs"
+      },
+      "baseline": {
+        "grade": "C",
+        "score": 56
+      },
+      "current": {
+        "grade": "B",
+        "score": 75
+      }
+    },
+    {
+      "scene": "gates",
+      "name": {
+        "zh": "站厅闸机",
+        "en": "Concourse gates"
+      },
+      "baseline": {
+        "grade": "E",
+        "score": 25
+      },
+      "current": {
+        "grade": "C",
+        "score": 56
+      }
+    },
+    {
+      "scene": "corridor",
+      "name": {
+        "zh": "换乘通道",
+        "en": "Transfer corridor"
+      },
+      "baseline": {
+        "grade": "E",
+        "score": 25
+      },
+      "current": {
+        "grade": "B",
+        "score": 75
+      }
+    },
+    {
+      "scene": "tunnel",
+      "name": {
+        "zh": "区间隧道疏散",
+        "en": "Tunnel evacuation"
+      },
+      "baseline": {
+        "grade": "E",
+        "score": 13
+      },
+      "current": {
+        "grade": "B",
+        "score": 75
+      }
+    },
+    {
+      "scene": "carinside",
+      "name": {
+        "zh": "车厢内部",
+        "en": "Inside the car"
+      },
+      "baseline": {
+        "grade": "E",
+        "score": 7
+      },
+      "current": {
+        "grade": "E",
+        "score": 25
+      }
+    }
+  ]
+}

@@ -50,4 +50,4 @@ Source: https://luxor.ai/docs/sandbox/quickstart
 
 ## 当前状态 / Current status
 
-三个入口及代码已提供；Nebius 等待密钥和真实调用，Fetch.ai 等待外部运行与注册（以及用户计数器接入），Luxor 等待工作区密钥与真实沙箱执行。没有把本地执行冒充 Luxor，也没有把网页接口计时冒充 ASI:One 计时。
+Nebius 密钥已安全配置，并在浏览器完成真实调用：模型 Qwen/Qwen3-30B-A3B-Instruct-2507，服务器响应 1.05 秒，输入 1,052、输出 67 个 Token。Token Factory 账户中的对应使用记录仍需账户持有者核对。Fetch.ai 等待外部运行与注册（以及用户计数器接入）；Luxor 已完成真实十场景审计（3.97 秒），会话证据已保存，沙箱已关闭。没有把本地执行冒充 Luxor，也没有把网页接口计时冒充 ASI:One 计时。

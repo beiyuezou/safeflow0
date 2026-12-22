@@ -54,7 +54,9 @@
 
 - [x] Add bilingual AI/agents panel, Nebius server review, simulated public tool and Fetch.ai chat-protocol agent source.
 - [x] Add Luxor SDK batch-audit runner; never display local runs as sandbox evidence.
-- [ ] Run Nebius with the owner's key and verify Token Factory usage — waits on owner setup.
+- [x] Securely configure Nebius and exercise a real review in the browser: returned Qwen model, 1.05 s, 1052 input and 67 output tokens.
+- [ ] Verify the matching usage record in the owner's Token Factory account — waits on owner dashboard confirmation.
 - [ ] Register the externally hosted Fetch.ai agent, provide ASI:One link and connect user counter — waits on owner account and hosting.
-- [ ] Execute Luxor batch audit and publish real session evidence — waits on owner workspace key.
+- [x] Run ten-scene audit in a real Luxor Linux sandbox and save returned session evidence (3.97 s); session closed.
+- [ ] Publish the verified partner changes — waits on owner publish choice.
 - [x] Verified the English panel, actual tool query, missing-key message and 605 px layout in the browser; all 95 tests passed.
