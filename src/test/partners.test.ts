@@ -1,7 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import { coerceParams, toolReport } from '../partners/tool';
 import { buildMessages, reviewScene } from '../lib/nebius.server';
-import { NEBIUS } from '../partners/config';
+import { checkAgentProfile } from '../lib/agentverse.server';
+import { FETCH_AGENT, NEBIUS } from '../partners/config';
 
 const input = { scene: 'retrofit', flow: 'peak' as const, params: { screen: 'half' }, lang: 'en' as const };
 describe('partner simulation tool', () => {
@@ -40,5 +41,27 @@ describe('Nebius review', () => {
     if (!r.ok) throw new Error('expected review');
     expect(r.totalTokens).toBe(150); expect(r.costUsd).toBeCloseTo(0.000025); expect(r.model).toBe(NEBIUS.model);
     expect(JSON.parse(String(fetcher.mock.calls[0]?.[1]?.body)).max_tokens).toBe(420);
+  });
+});
+describe('Fetch.ai agent registration', () => {
+  it('pins one bech32 Agentverse address and a profile link for that same address', () => {
+    expect(FETCH_AGENT.address).toMatch(/^agent1q[02-9acdefghjklmnpqrstuvwxyz]{40,120}$/);
+    expect(FETCH_AGENT.profileUrl).toContain(FETCH_AGENT.address);
+    expect(FETCH_AGENT.asiOneUrl).toBe('');
+  });
+  it('reports the name Agentverse actually returns for that address', async () => {
+    const fetcher = vi.fn().mockResolvedValue(new Response(JSON.stringify({ name: 'SafeFlow Subway Safety', short_description: 'Subway safety assistant', readme: 'x'.repeat(851) })));
+    const r = await checkAgentProfile(fetcher);
+    expect(r.ok).toBe(true);
+    if (!r.ok) throw new Error('expected a profile');
+    expect(r.name).toBe('SafeFlow Subway Safety');
+    expect(r.readmeLength).toBe(851);
+    expect(String(fetcher.mock.calls[0]?.[0])).toContain(FETCH_AGENT.address);
+  });
+  it('says there is no agent when Agentverse answers 404', async () => {
+    expect(await checkAgentProfile(vi.fn().mockResolvedValue(new Response('', { status: 404 })))).toEqual({ ok: false, reason: 'no_agent' });
+  });
+  it('invents nothing when the lookup fails', async () => {
+    expect(await checkAgentProfile(vi.fn().mockRejectedValue(new Error('down')))).toEqual({ ok: false, reason: 'error' });
   });
 });

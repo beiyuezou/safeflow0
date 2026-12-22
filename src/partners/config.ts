@@ -8,9 +8,14 @@ export const NEBIUS = {
   maxTokens: 420,
 } as const;
 
-// Filled in once the agent is registered on Agentverse; empty means "not registered yet".
+// Registered on Agentverse by the owner and checked against its public profile endpoint on 2026-12-22.
+// asiOneUrl stays empty on purpose: no verifiable direct ASI:One URL was found, so the card tells the
+// visitor to @mention the address instead of inventing a link.
+const ADDRESS = 'agent1qgsnltgjd8f2nu0wgrfke448mxku3x62eg3u97ds2vxuru93gpgkqtt8und';
+
 export const FETCH_AGENT = {
-  address: '',
+  address: ADDRESS,
+  profileUrl: `https://agentverse.ai/agents/details/${ADDRESS}/profile`,
   asiOneUrl: '',
   sampleRequest: 'Check push-fall risk at the old platform with half-height screen doors',
 } as const;
