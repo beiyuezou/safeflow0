@@ -31,7 +31,7 @@ python agent/safeflow_agent.py
 
 The agent uses the official Chat Protocol, acknowledges requests, calls the SafeFlow tool and replies with its timing. Its limited English parser recognises the scene ID, full/half/rope doors, mirrors, SOS and stand-back lines. It is not a general natural-language reasoning agent.
 
-Publish SafeFlow before using the production URL. Keep the Python process online, connect its mailbox in Agentverse, complete registration/discovery, and get the ASI:One direct link there. Put the real `agent1q…` address and direct link in `src/partners/config.ts` only after registration. No address or link has been invented. The web card's tool timer is **not** ASI:One end-to-end timing; separately test the direct link and record whether it finishes under 20 seconds. The Fetch.ai user counter is not connected yet.
+Publish SafeFlow before using the production URL. Keep the Python process online, connect its mailbox in Agentverse, complete registration/discovery, and get the ASI:One direct link there. Put the real `agent1q…` address and direct link in `src/partners/config.ts` only after registration. The owner-provided address `agent1qgsnltgjd8f2nu0wgrfke448mxku3x62eg3u97ds2vxuru93gpgkqtt8und` returned the public profile **SafeFlow Subway Safety** on 22 December 2026. The card links to its Agentverse profile and can re-check registration. A profile response does not prove the agent is online or calling SafeFlow. Its current README describes conversational safety guidance, not the simulation tool connection. The ASI:One share link is still awaiting the owner; no direct chat link has been invented. The web card's tool timer is **not** ASI:One end-to-end timing; separately test the direct link and record whether it finishes under 20 seconds. The Fetch.ai user counter is not connected yet.
 
 Source: https://innovationlab.fetch.ai/resources/docs/examples/chat-protocol/asi-compatible-uagents
 
@@ -50,4 +50,4 @@ Source: https://luxor.ai/docs/sandbox/quickstart
 
 ## 当前状态 / Current status
 
-Nebius 密钥已安全配置，并在浏览器完成真实调用：模型 Qwen/Qwen3-30B-A3B-Instruct-2507，服务器响应 1.05 秒，输入 1,052、输出 67 个 Token。Token Factory 账户中的对应使用记录仍需账户持有者核对。Fetch.ai 等待外部运行与注册（以及用户计数器接入）；Luxor 已完成真实十场景审计（3.97 秒），会话证据已保存，沙箱已关闭。没有把本地执行冒充 Luxor，也没有把网页接口计时冒充 ASI:One 计时。
+Nebius 密钥已安全配置，并在浏览器完成真实调用：模型 Qwen/Qwen3-30B-A3B-Instruct-2507，服务器响应 1.05 秒，输入 1,052、输出 67 个 Token。Token Factory 账户中的对应使用记录仍需账户持有者核对。Fetch.ai 已核验公开注册资料并填入地址；仍等待 ASI:One 分享链接、智能体调用模拟评估的端到端验证，以及用户计数器接入；Luxor 已完成真实十场景审计（3.97 秒），会话证据已保存，沙箱已关闭。没有把本地执行冒充 Luxor，也没有把网页接口计时冒充 ASI:One 计时。

@@ -56,7 +56,9 @@
 - [x] Add Luxor SDK batch-audit runner; never display local runs as sandbox evidence.
 - [x] Securely configure Nebius and exercise a real review in the browser: returned Qwen model, 1.05 s, 1052 input and 67 output tokens.
 - [ ] Verify the matching usage record in the owner's Token Factory account — waits on owner dashboard confirmation.
-- [ ] Register the externally hosted Fetch.ai agent, provide ASI:One link and connect user counter — waits on owner account and hosting.
+- [x] Verify the owner-provided Fetch.ai address against Agentverse public profile and add its profile link and registration-check control.
+- [ ] Obtain the ASI:One share link and verify agent-to-SafeFlow assessment end to end — waits on owner link, hosted agent connection and publishing the public endpoint.
+- [ ] Connect Fetch.ai user counter — waits on owner access to the relevant analytics.
 - [x] Run ten-scene audit in a real Luxor Linux sandbox and save returned session evidence (3.97 s); session closed.
 - [ ] Publish the verified partner changes — waits on owner publish choice.
 - [x] Verified the English panel, actual tool query, missing-key message and 605 px layout in the browser; all 95 tests passed.

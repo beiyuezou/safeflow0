@@ -109,9 +109,9 @@ SafeFlow 通过交互式三维模拟探索这个问题。项目受到地铁随�
 
 ## AI & agent integrations / AI 与智能体接入
 
-The **AI & agents** button opens Nebius review, Fetch.ai agent-tool testing and Luxor audit evidence. The current code includes a Nebius Token Factory adapter (`Qwen/Qwen3-30B-A3B-Instruct-2507`), an ASI:One chat-protocol agent and a Luxor SDK batch-audit runner. **Nebius has returned a real review in the preview:** the returned Qwen model took 1.05 s with 1,052 input and 67 output tokens. Provider-account usage still needs owner confirmation. Fetch.ai needs external hosting and Agentverse registration; Luxor completed a real ten-scene sandbox audit in 3.97 s; its session evidence is shown in the panel. No fake address, token usage or sandbox evidence is shown.
+The **AI & agents** button opens Nebius review, Fetch.ai agent-tool testing and Luxor audit evidence. The current code includes a Nebius Token Factory adapter (`Qwen/Qwen3-30B-A3B-Instruct-2507`), an ASI:One chat-protocol agent and a Luxor SDK batch-audit runner. **Nebius has returned a real review in the preview:** the returned Qwen model took 1.05 s with 1,052 input and 67 output tokens. Provider-account usage still needs owner confirmation. Fetch.ai registration has been verified against the owner-provided Agentverse public profile; its ASI:One share link and agent-to-simulation connection remain unverified; Luxor completed a real ten-scene sandbox audit in 3.97 s; its session evidence is shown in the panel. No fake address, token usage or sandbox evidence is shown.
 
-顶部 **AI 与智能体** 入口提供 Nebius 点评、Fetch.ai 评估工具测试与 Luxor 审计证据。三家的代码已经准备好，但不等于真实接入已完成：Nebius 已在预览完成真实点评，耗时 1.05 秒，输入 1,052、输出 67 个 Token；账户用量仍需持有者核对。Fetch.ai 等待外部运行与注册，Luxor 已完成真实十场景沙箱审计（3.97 秒），面板展示运行证据。界面不会展示虚构的地址、Token 用量或沙箱成果。
+顶部 **AI 与智能体** 入口提供 Nebius 点评、Fetch.ai 评估工具测试与 Luxor 审计证据。三家的代码已经准备好，但不等于真实接入已完成：Nebius 已在预览完成真实点评，耗时 1.05 秒，输入 1,052、输出 67 个 Token；账户用量仍需持有者核对。Fetch.ai 已核验公开注册资料；仍等待 ASI:One 分享链接与智能体调用模拟评估的端到端验证，Luxor 已完成真实十场景沙箱审计（3.97 秒），面板展示运行证据。界面不会展示虚构的地址、Token 用量或沙箱成果。
 
 See [Partner integration guide / 接入说明](docs/PARTNER_INTEGRATIONS.md) for the exact API, scripts, model ID, costs and outstanding proof requirements.
 
